@@ -44,10 +44,10 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
 .two-col-12{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-width:0}
 .two-col-32{display:grid;grid-template-columns:3fr 2fr;gap:16px;min-width:0}
 .hero-grid{display:grid;grid-template-columns:5fr 4fr;gap:16px;align-items:stretch;min-width:0}
-.taiex-hero{background:#141927;border-radius:var(--r);padding:24px 32px;display:flex;align-items:center;gap:32px;box-shadow:var(--shl);border-left:4px solid #8892a0;position:relative;overflow:hidden;height:100%;min-width:0}
+.taiex-hero{background:#141927;border-radius:var(--r);padding:24px 32px;display:flex;align-items:center;gap:32px;box-shadow:var(--shl);border-left:4px solid #d62b2b;position:relative;overflow:hidden;height:100%;min-width:0}
 .taiex-hero::before{content:'TAIEX';position:absolute;right:20px;top:50%;transform:translateY(-50%);font-family:'Bebas Neue',sans-serif;font-size:100px;color:rgba(255,255,255,.03);letter-spacing:8px;user-select:none;pointer-events:none}
 .tv{font-family:'JetBrains Mono',monospace;font-size:52px;font-weight:700;color:#fff;line-height:1;letter-spacing:-1px}
-.tc{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;margin-top:8px;color:#8892a0}
+.tc{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;margin-top:8px;color:#d62b2b}
 .tl{font-size:11px;font-weight:500;color:#8896aa;letter-spacing:.8px;margin-bottom:6px}
 .hd{width:1px;height:60px;background:rgba(255,255,255,.12);flex-shrink:0}
 .hs{display:flex;flex-direction:column;gap:4px}
@@ -165,13 +165,13 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     <div class="taiex-hero">
       <div>
         <div class="tl">發行量加權股價指數（TAIEX）</div>
-        <div class="tv">—</div>
-        <div class="tc">—&nbsp;—（—）</div>
+        <div class="tv">41,540.04</div>
+        <div class="tc">▲&nbsp;+420.49（+1.02%）</div>
       </div>
       <div class="hd"></div>
-      <div class="hs"><div class="hsl">漲跌點數</div><div class="hsv" style="color:#8892a0">—</div></div>
+      <div class="hs"><div class="hsl">漲跌點數</div><div class="hsv" style="color:#d62b2b">+420.49</div></div>
       <div class="hd"></div>
-      <div class="hs"><div class="hsl">漲跌幅</div><div class="hsv" style="color:#8892a0">—</div></div>
+      <div class="hs"><div class="hsl">漲跌幅</div><div class="hsv" style="color:#d62b2b">+1.02%</div></div>
       <div class="cl">
         <span class="cll">台灣慣例</span>
         <div class="cli"><div class="cld" style="background:var(--up)"></div><span style="color:#d97070">紅 = 漲</span></div>
@@ -186,35 +186,35 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
       <div class="cb">
         <div class="kpi-grid-6" style="margin-bottom:12px">
           <div class="kpi-card" style="border-color:var(--up-bd);background:var(--up-bg)">
-            <div class="kpi-label">▲ 上漲</div><div class="kpi-val up">0</div><div class="kpi-sub up">漲停 0</div>
+            <div class="kpi-label">▲ 上漲</div><div class="kpi-val up">870</div><div class="kpi-sub up">漲停 163</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">— 平盤</div><div class="kpi-val flat">0</div><div class="kpi-sub">家</div>
+            <div class="kpi-label">— 平盤</div><div class="kpi-val flat">126</div><div class="kpi-sub">家</div>
           </div>
           <div class="kpi-card" style="border-color:var(--dn-bd);background:var(--dn-bg)">
-            <div class="kpi-label">▼ 下跌</div><div class="kpi-val dn">0</div><div class="kpi-sub dn">跌停 0</div>
+            <div class="kpi-label">▼ 下跌</div><div class="kpi-val dn">401</div><div class="kpi-sub dn">跌停 81</div>
           </div>
           <div class="kpi-card">
             <div class="kpi-label">🕯 紅K/黑K</div>
-            <div class="kpi-val" style="font-size:15px;line-height:1.7"><span class="up">0</span><span style="color:var(--text3)"> / </span><span class="dn">0</span></div>
-            <div class="kpi-sub">十字 0</div>
+            <div class="kpi-val" style="font-size:15px;line-height:1.7"><span class="up">891</span><span style="color:var(--text3)"> / </span><span class="dn">375</span></div>
+            <div class="kpi-sub">十字 118</div>
           </div>
-          <div class="kpi-card" style="border-color:#8892a0;background:var(--surface2)">
-            <div class="kpi-label">A/D Ratio</div><div class="kpi-val" style="color:#8892a0;font-size:24px">—</div>
-            <div class="kpi-sub" style="color:#8892a0;font-weight:700">—</div>
+          <div class="kpi-card" style="border-color:#c0392b;background:var(--up-bg)">
+            <div class="kpi-label">A/D Ratio</div><div class="kpi-val" style="color:#c0392b;font-size:24px">2.17</div>
+            <div class="kpi-sub" style="color:#c0392b;font-weight:700">多頭市場</div>
           </div>
-          <div class="kpi-card" style="border-color:#8892a0;background:var(--surface2)">
-            <div class="kpi-label">T/T Ratio</div><div class="kpi-val" style="color:#8892a0;font-size:24px">—</div>
-            <div class="kpi-sub" style="color:#8892a0;font-weight:700">—</div>
+          <div class="kpi-card" style="border-color:#c0392b;background:var(--up-bg)">
+            <div class="kpi-label">T/T Ratio</div><div class="kpi-val" style="color:#c0392b;font-size:24px">2.01</div>
+            <div class="kpi-sub" style="color:#c0392b;font-weight:700">多方強勢</div>
           </div>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:4px">
-          <span class="up">▲ 0 (1%)</span><span class="flat">— 0</span><span class="dn">▼ 0 (98%)</span>
+          <span class="up">▲ 870 (62%)</span><span class="flat">— 126</span><span class="dn">▼ 401 (29%)</span>
         </div>
         <div class="bb">
-          <div class="bs bu" style="flex:1">▲1%</div>
-          <div class="bs bf" style="flex:1">—</div>
-          <div class="bs bd" style="flex:98">▼98%</div>
+          <div class="bs bu" style="flex:62">▲62%</div>
+          <div class="bs bf" style="flex:9">—</div>
+          <div class="bs bd" style="flex:29">▼29%</div>
         </div>
       </div>
     </div>
@@ -231,9 +231,9 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
     </div>
     <div class="cb">
       <div class="vol-grid">
-        <div class="vol-card" style="border-color:#8892a0;border-left:3px solid #8892a0">
+        <div class="vol-card" style="border-color:#c0392b;border-left:3px solid #c0392b">
           <div class="vol-label">上市成交金額</div>
-          <div class="vol-val" style="color:#8892a0">—<span class="vol-unit">億</span></div>
+          <div class="vol-val" style="color:#c0392b">10405<span class="vol-unit">億</span></div>
           <div class="vol-sub">TWSE 上市</div>
         </div>
         <div class="vol-card" style="border-color:#c0392b;border-left:3px solid #c0392b">
@@ -241,19 +241,19 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
           <div class="vol-val" style="color:#c0392b">1869<span class="vol-unit">億</span></div>
           <div class="vol-sub">TPEx 上櫃</div>
         </div>
-        <div class="vol-card" style="border-color:#1a7a4a;border-left:3px solid #1a7a4a">
+        <div class="vol-card" style="border-color:#c0392b;border-left:3px solid #c0392b">
           <div class="vol-label">合計成交金額</div>
-          <div class="vol-val" style="color:#1a7a4a">1869<span class="vol-unit">億</span></div>
-          <div class="vol-sub" style="color:#1a7a4a;font-weight:700">量能不足</div>
+          <div class="vol-val" style="color:#c0392b">12274<span class="vol-unit">億</span></div>
+          <div class="vol-sub" style="color:#c0392b;font-weight:700">量能充足</div>
         </div>
         <div class="vol-card">
           <div class="vol-label">上市成交股數</div>
-          <div class="vol-val" style="color:var(--accent)">—<span class="vol-unit">億股</span></div>
+          <div class="vol-val" style="color:var(--accent)">100.55<span class="vol-unit">億股</span></div>
           <div class="vol-sub">TWSE</div>
         </div>
         <div class="vol-card">
           <div class="vol-label">上市成交筆數</div>
-          <div class="vol-val" style="color:var(--accent)">—<span class="vol-unit">萬筆</span></div>
+          <div class="vol-val" style="color:var(--accent)">443.1<span class="vol-unit">萬筆</span></div>
           <div class="vol-sub">TWSE</div>
         </div>
         <div class="vol-card">
@@ -291,18 +291,18 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
       <div style="overflow-y:auto;max-height:400px">
         <table class="data-table">
           <thead><tr><th>指數名稱</th><th>收盤指數</th><th>漲跌點</th><th>漲跌幅</th></tr></thead>
-          <tbody></tbody>
+          <tbody><tr><td class='name-col'>寶島股價指數</td><td>45,692.48</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>561.28</td></tr><tr><td class='name-col'>發行量加權股價指數</td><td>41,540.04</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>420.49</td></tr><tr><td class='name-col'>臺灣公司治理100指數</td><td>26,480.96</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>194.62</td></tr><tr><td class='name-col'>臺灣50指數</td><td>39,072.68</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>283.68</td></tr><tr><td class='name-col'>臺灣50權重上限30%指數</td><td>32,227.49</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>390.47</td></tr><tr><td class='name-col'>臺灣中型100指數</td><td>30,965.19</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>524.54</td></tr><tr><td class='name-col'>臺灣資訊科技指數</td><td>81,462.78</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>696.11</td></tr><tr><td class='name-col'>臺灣發達指數</td><td>15,636.69</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>207.03</td></tr><tr><td class='name-col'>臺灣高股息指數</td><td>14,306.24</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>67.38</td></tr><tr><td class='name-col'>臺灣就業99指數</td><td>26,591.89</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>303.35</td></tr><tr><td class='name-col'>臺灣高薪100指數</td><td>21,473.69</td><td style='color:#1a9c4e;font-weight:700'>▼ -</td><td style='color:#1a9c4e;font-weight:700'>13.18</td></tr><tr><td class='name-col'>未含金融指數</td><td>36,877.37</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>416.76</td></tr><tr><td class='name-col'>未含電子指數</td><td>24,163.67</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>149.53</td></tr><tr><td class='name-col'>未含金融電子指數</td><td>15,760.40</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>195.60</td></tr><tr><td class='name-col'>小型股300指數</td><td>11,919.45</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>287.92</td></tr><tr><td class='name-col'>水泥窯製類指數</td><td>646.52</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>18.37</td></tr><tr><td class='name-col'>塑膠化工類指數</td><td>1,145.18</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>29.95</td></tr><tr><td class='name-col'>機電類指數</td><td>14,249.46</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>163.23</td></tr><tr><td class='name-col'>水泥類指數</td><td>120.27</td><td style='color:#1a9c4e;font-weight:700'>▼ -</td><td style='color:#1a9c4e;font-weight:700'>0.81</td></tr><tr><td class='name-col'>食品類指數</td><td>1,888.33</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>2.73</td></tr><tr><td class='name-col'>塑膠類指數</td><td>417.53</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>10.84</td></tr><tr><td class='name-col'>紡織纖維類指數</td><td>473.66</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>5.22</td></tr><tr><td class='name-col'>電機機械類指數</td><td>450.26</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>15.49</td></tr><tr><td class='name-col'>電器電纜類指數</td><td>88.52</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>1.09</td></tr><tr><td class='name-col'>化學生技醫療類指數</td><td>145.55</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>4.30</td></tr><tr><td class='name-col'>化學類指數</td><td>159.66</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>4.03</td></tr><tr><td class='name-col'>生技醫療類指數</td><td>84.41</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>2.64</td></tr><tr><td class='name-col'>玻璃陶瓷類指數</td><td>157.02</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>13.43</td></tr><tr><td class='name-col'>造紙類指數</td><td>232.54</td><td style='color:#1a9c4e;font-weight:700'>▼ -</td><td style='color:#1a9c4e;font-weight:700'>0.12</td></tr><tr><td class='name-col'>鋼鐵類指數</td><td>112.58</td><td style='color:#1a9c4e;font-weight:700'>▼ -</td><td style='color:#1a9c4e;font-weight:700'>1.37</td></tr><tr><td class='name-col'>橡膠類指數</td><td>173.21</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>0.27</td></tr><tr><td class='name-col'>汽車類指數</td><td>270.18</td><td style='color:#1a9c4e;font-weight:700'>▼ -</td><td style='color:#1a9c4e;font-weight:700'>6.93</td></tr><tr><td class='name-col'>電子工業類指數</td><td>2,592.58</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>28.88</td></tr><tr><td class='name-col'>半導體類指數</td><td>1,429.16</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>13.50</td></tr><tr><td class='name-col'>電腦及週邊設備類指數</td><td>380.07</td><td style='color:#1a9c4e;font-weight:700'>▼ -</td><td style='color:#1a9c4e;font-weight:700'>4.32</td></tr><tr><td class='name-col'>光電類指數</td><td>60.67</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>2.04</td></tr><tr><td class='name-col'>通信網路類指數</td><td>226.09</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>0.25</td></tr><tr><td class='name-col'>電子零組件類指數</td><td>683.90</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>23.64</td></tr><tr><td class='name-col'>電子通路類指數</td><td>299.84</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>1.67</td></tr><tr><td class='name-col'>資訊服務類指數</td><td>247.49</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>10.89</td></tr><tr><td class='name-col'>其他電子類指數</td><td>231.72</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>2.36</td></tr><tr><td class='name-col'>建材營造類指數</td><td>429.68</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>0.16</td></tr><tr><td class='name-col'>航運類指數</td><td>207.87</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>0.36</td></tr><tr><td class='name-col'>觀光餐旅類指數</td><td>94.17</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>0.46</td></tr><tr><td class='name-col'>金融保險類指數</td><td>3,270.77</td><td style='color:#1a9c4e;font-weight:700'>▼ -</td><td style='color:#1a9c4e;font-weight:700'>6.41</td></tr><tr><td class='name-col'>貿易百貨類指數</td><td>216.91</td><td style='color:#1a9c4e;font-weight:700'>▼ -</td><td style='color:#1a9c4e;font-weight:700'>2.49</td></tr><tr><td class='name-col'>油電燃氣類指數</td><td>118.47</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>0.12</td></tr><tr><td class='name-col'>綠能環保類指數</td><td>94.82</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>2.75</td></tr><tr><td class='name-col'>數位雲端類指數</td><td>37.41</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>1.50</td></tr><tr><td class='name-col'>運動休閒類指數</td><td>50.30</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>0.21</td></tr><tr><td class='name-col'>居家生活類指數</td><td>96.69</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>0.95</td></tr><tr><td class='name-col'>其他類指數</td><td>254.67</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>0.60</td></tr><tr class="leverage-row"><td class='name-col'>臺指日報酬兩倍指數</td><td>173,652.06</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>3,480.37</td></tr><tr class="leverage-row"><td class='name-col'>臺指反向一倍指數</td><td>1,324.76</td><td style='color:#1a9c4e;font-weight:700'>▼ -</td><td style='color:#1a9c4e;font-weight:700'>13.69</td></tr><tr class="leverage-row"><td class='name-col'>電子類兩倍槓桿指數</td><td>273,965.47</td><td style='color:#d62b2b;font-weight:700'>▲ +</td><td style='color:#d62b2b;font-weight:700'>6,036.43</td></tr><tr class="leverage-row"><td class='name-col'>電子類反向指數</td><td>821.14</td><td style='color:#1a9c4e;font-weight:700'>▼ -</td><td style='color:#1a9c4e;font-weight:700'>9.36</td></tr></tbody>
         </table>
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="card" style="flex:1">
         <div class="ph"><div class="pt"><span class="dot dot-up"></span>強勢類股（漲幅前 8）</div></div>
-        <div class="cb"><div class="sw"><div class="no-data">今日無資料</div></div></div>
+        <div class="cb"><div class="sw"><div class="sector-row"><span class="sector-name" title="玻璃陶瓷類指數">玻璃陶瓷</span><div class="bar-track"><div class="bar-fill up-bar" style="width:100%"></div></div><span class="sp up">+9.35%</span></div><div class="sector-row"><span class="sector-name" title="資訊服務類指數">資訊服務</span><div class="bar-track"><div class="bar-fill up-bar" style="width:49%"></div></div><span class="sp up">+4.60%</span></div><div class="sector-row"><span class="sector-name" title="數位雲端類指數">數位雲端</span><div class="bar-track"><div class="bar-fill up-bar" style="width:44%"></div></div><span class="sp up">+4.18%</span></div><div class="sector-row"><span class="sector-name" title="電子零組件類指數">電子零組件</span><div class="bar-track"><div class="bar-fill up-bar" style="width:38%"></div></div><span class="sp up">+3.58%</span></div><div class="sector-row"><span class="sector-name" title="電機機械類指數">電機機械</span><div class="bar-track"><div class="bar-fill up-bar" style="width:38%"></div></div><span class="sp up">+3.56%</span></div><div class="sector-row"><span class="sector-name" title="光電類指數">光電</span><div class="bar-track"><div class="bar-fill up-bar" style="width:37%"></div></div><span class="sp up">+3.48%</span></div><div class="sector-row"><span class="sector-name" title="生技醫療類指數">生技醫療</span><div class="bar-track"><div class="bar-fill up-bar" style="width:34%"></div></div><span class="sp up">+3.23%</span></div><div class="sector-row"><span class="sector-name" title="化學生技醫療類指數">化學生技醫療</span><div class="bar-track"><div class="bar-fill up-bar" style="width:32%"></div></div><span class="sp up">+3.04%</span></div></div></div>
       </div>
       <div class="card" style="flex:1">
         <div class="ph"><div class="pt"><span class="dot dot-dn"></span>弱勢類股（跌幅前 8）</div></div>
-        <div class="cb"><div class="sw"><div class="no-data">今日無資料</div></div></div>
+        <div class="cb"><div class="sw"><div class="sector-row"><span class="sector-name" title="汽車類指數">汽車</span><div class="bar-track"><div class="bar-fill dn-bar" style="width:26%"></div></div><span class="sp dn">-2.50%</span></div><div class="sector-row"><span class="sector-name" title="鋼鐵類指數">鋼鐵</span><div class="bar-track"><div class="bar-fill dn-bar" style="width:12%"></div></div><span class="sp dn">-1.20%</span></div><div class="sector-row"><span class="sector-name" title="貿易百貨類指數">貿易百貨</span><div class="bar-track"><div class="bar-fill dn-bar" style="width:12%"></div></div><span class="sp dn">-1.13%</span></div><div class="sector-row"><span class="sector-name" title="電腦及週邊設備類指數">電腦及週邊設備</span><div class="bar-track"><div class="bar-fill dn-bar" style="width:11%"></div></div><span class="sp dn">-1.12%</span></div><div class="sector-row"><span class="sector-name" title="水泥類指數">水泥</span><div class="bar-track"><div class="bar-fill dn-bar" style="width:7%"></div></div><span class="sp dn">-0.67%</span></div><div class="sector-row"><span class="sector-name" title="金融保險類指數">金融保險</span><div class="bar-track"><div class="bar-fill dn-bar" style="width:4%"></div></div><span class="sp dn">-0.20%</span></div><div class="sector-row"><span class="sector-name" title="臺灣高薪100指數">臺灣高薪100</span><div class="bar-track"><div class="bar-fill dn-bar" style="width:4%"></div></div><span class="sp dn">-0.06%</span></div><div class="sector-row"><span class="sector-name" title="造紙類指數">造紙</span><div class="bar-track"><div class="bar-fill dn-bar" style="width:4%"></div></div><span class="sp dn">-0.05%</span></div></div></div>
       </div>
     </div>
   </div>
@@ -314,11 +314,11 @@ body{background:var(--bg);color:var(--text);font-family:'Noto Sans TC',sans-seri
   <div class="two-col-12">
     <div class="card">
       <div class="ph"><div class="pt"><span class="dot dot-up"></span>法人買超前 10 名</div><span class="chip-up">買超 ＝ 紅色</span></div>
-      <div style="overflow-x:auto"><table class="data-table"><thead><tr><th style='text-align:left;width:32px'></th></tr></thead><tbody><tr><td colspan='9' class='no-data-cell'>無資料</td></tr></tbody></table></div>
+      <div style="overflow-x:auto"><table class="data-table"><thead><tr><th style='text-align:left;width:32px'></th><th style='text-align:left'>代號</th><th style='text-align:left'>名稱</th><th style='text-align:right'>投信買賣超</th><th style='text-align:right'>自營買賣超</th><th style='text-align:right'>三大合計</th></tr></thead><tbody><tr><td><span class='rank-badge gold'>1</span></td><td class='code-col'>1802</td><td class='name-col'>台玻</td><td style='color:#d62b2b;text-align:right'>72萬</td><td style='color:#1a9c4e;text-align:right'>-54萬</td><td style='color:#d62b2b;text-align:right'>4459萬</td></tr><tr><td><span class='rank-badge silver'>2</span></td><td class='code-col'>2344</td><td class='name-col'>華邦電</td><td style='color:#d62b2b;text-align:right'>338萬</td><td style='color:#1a9c4e;text-align:right'>-93萬</td><td style='color:#d62b2b;text-align:right'>1533萬</td></tr><tr><td><span class='rank-badge bronze'>3</span></td><td class='code-col'>2408</td><td class='name-col'>南亞科</td><td style='color:#d62b2b;text-align:right'>82萬</td><td style='color:#1a9c4e;text-align:right'>-77萬</td><td style='color:#d62b2b;text-align:right'>1344萬</td></tr><tr><td><span class='rank-badge '>4</span></td><td class='code-col'>2890</td><td class='name-col'>永豐金</td><td style='color:#d62b2b;text-align:right'>5375萬</td><td style='color:#1a9c4e;text-align:right'>-73萬</td><td style='color:#d62b2b;text-align:right'>1148萬</td></tr><tr><td><span class='rank-badge '>5</span></td><td class='code-col'>2313</td><td class='name-col'>華通</td><td style='color:#d62b2b;text-align:right'>388萬</td><td style='color:#d62b2b;text-align:right'>77萬</td><td style='color:#d62b2b;text-align:right'>1054萬</td></tr><tr><td><span class='rank-badge '>6</span></td><td class='code-col'>3231</td><td class='name-col'>緯創</td><td style='color:#d62b2b;text-align:right'>325萬</td><td style='color:#d62b2b;text-align:right'>36萬</td><td style='color:#d62b2b;text-align:right'>1014萬</td></tr><tr><td><span class='rank-badge '>7</span></td><td class='code-col'>2892</td><td class='name-col'>第一金</td><td style='color:#d62b2b;text-align:right'>5380萬</td><td style='color:#1a9c4e;text-align:right'>-29萬</td><td style='color:#d62b2b;text-align:right'>865萬</td></tr><tr><td><span class='rank-badge '>8</span></td><td class='code-col'>2615</td><td class='name-col'>萬海</td><td style='color:#1a9c4e;text-align:right'>-130萬</td><td style='color:#d62b2b;text-align:right'>45萬</td><td style='color:#d62b2b;text-align:right'>806萬</td></tr><tr><td><span class='rank-badge '>9</span></td><td class='code-col'>4916</td><td class='name-col'>事欣科</td><td style='color:#8892a0;text-align:right'>0</td><td style='color:#d62b2b;text-align:right'>3萬</td><td style='color:#d62b2b;text-align:right'>802萬</td></tr><tr><td><span class='rank-badge '>10</span></td><td class='code-col'>6770</td><td class='name-col'>力積電</td><td style='color:#d62b2b;text-align:right'>9萬</td><td style='color:#d62b2b;text-align:right'>86萬</td><td style='color:#d62b2b;text-align:right'>619萬</td></tr></tbody></table></div>
     </div>
     <div class="card">
       <div class="ph"><div class="pt"><span class="dot dot-dn"></span>法人賣超前 10 名</div><span class="chip-dn">賣超 ＝ 綠色</span></div>
-      <div style="overflow-x:auto"><table class="data-table"><thead><tr><th style='text-align:left;width:32px'></th></tr></thead><tbody><tr><td colspan='9' class='no-data-cell'>無資料</td></tr></tbody></table></div>
+      <div style="overflow-x:auto"><table class="data-table"><thead><tr><th style='text-align:left;width:32px'></th><th style='text-align:left'>代號</th><th style='text-align:left'>名稱</th><th style='text-align:right'>投信買賣超</th><th style='text-align:right'>自營買賣超</th><th style='text-align:right'>三大合計</th></tr></thead><tbody><tr><td><span class='rank-badge gold'>1</span></td><td class='code-col'>2002</td><td class='name-col'>中鋼</td><td style='color:#1a9c4e;text-align:right'>-5萬</td><td style='color:#1a9c4e;text-align:right'>-60萬</td><td style='color:#1a9c4e;text-align:right'>-2003萬</td></tr><tr><td><span class='rank-badge silver'>2</span></td><td class='code-col'>2887</td><td class='name-col'>台新新光金</td><td style='color:#1a9c4e;text-align:right'>-1624萬</td><td style='color:#d62b2b;text-align:right'>215萬</td><td style='color:#1a9c4e;text-align:right'>-1711萬</td></tr><tr><td><span class='rank-badge bronze'>3</span></td><td class='code-col'>2880</td><td class='name-col'>華南金</td><td style='color:#1a9c4e;text-align:right'>-1307萬</td><td style='color:#d62b2b;text-align:right'>23萬</td><td style='color:#1a9c4e;text-align:right'>-1538萬</td></tr><tr><td><span class='rank-badge '>4</span></td><td class='code-col'>5871</td><td class='name-col'>中租-KY</td><td style='color:#1a9c4e;text-align:right'>-1217萬</td><td style='color:#1a9c4e;text-align:right'>-2萬</td><td style='color:#1a9c4e;text-align:right'>-1331萬</td></tr><tr><td><span class='rank-badge '>5</span></td><td class='code-col'>2610</td><td class='name-col'>華航</td><td style='color:#d62b2b;text-align:right'>111萬</td><td style='color:#1a9c4e;text-align:right'>-243萬</td><td style='color:#1a9c4e;text-align:right'>-1148萬</td></tr><tr><td><span class='rank-badge '>6</span></td><td class='code-col'>2618</td><td class='name-col'>長榮航</td><td style='color:#d62b2b;text-align:right'>338萬</td><td style='color:#d62b2b;text-align:right'>18萬</td><td style='color:#1a9c4e;text-align:right'>-1129萬</td></tr><tr><td><span class='rank-badge '>7</span></td><td class='code-col'>2324</td><td class='name-col'>仁寶</td><td style='color:#1a9c4e;text-align:right'>-298</td><td style='color:#1a9c4e;text-align:right'>-20萬</td><td style='color:#1a9c4e;text-align:right'>-1049萬</td></tr><tr><td><span class='rank-badge '>8</span></td><td class='code-col'>2884</td><td class='name-col'>玉山金</td><td style='color:#1a9c4e;text-align:right'>-151萬</td><td style='color:#d62b2b;text-align:right'>25萬</td><td style='color:#1a9c4e;text-align:right'>-952萬</td></tr><tr><td><span class='rank-badge '>9</span></td><td class='code-col'>2891</td><td class='name-col'>中信金</td><td style='color:#1a9c4e;text-align:right'>-1549萬</td><td style='color:#d62b2b;text-align:right'>92萬</td><td style='color:#1a9c4e;text-align:right'>-921萬</td></tr><tr><td><span class='rank-badge '>10</span></td><td class='code-col'>2834</td><td class='name-col'>臺企銀</td><td style='color:#1a9c4e;text-align:right'>-3萬</td><td style='color:#1a9c4e;text-align:right'>-19萬</td><td style='color:#1a9c4e;text-align:right'>-693萬</td></tr></tbody></table></div>
     </div>
   </div>
 </div>
