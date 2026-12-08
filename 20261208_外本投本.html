@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-size: 18px; line-height: 1.5; color: #1a1a2e; background: #f8faff; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 10px 8px; }
+h1 { font-size: 18px; color: #0f2c6e; border-bottom: 2px solid #2d6be8; padding-bottom: 6px; margin-bottom: 14px; }
+section { margin-bottom: 18px; }
+h2 { font-size: 14px; color: #1a4db8; margin-bottom: 8px; }
+.row { display: flex; gap: 10px; }
+.col { flex: 1; min-width: 0; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 4px; font-size: 14px; }
+th, td { padding: 4px 5px; border: 1px solid #c8d8f0; word-wrap: break-word; }
+th { background: #1a4db8; color: white; font-weight: 600; text-align: center; }
+td { text-align: center; }
+tr:nth-child(even) td { background: #f0f4ff; }
+.badge { display: inline-block; padding: 1px 6px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.green { background: #4caf50; color: white; }
+.blue { background: #2196f3; color: white; }
+.gray { background: #9e9e9e; color: white; }
+.red { background: #e53935; color: white; }
+.orange { background: #fb8c00; color: white; }
+.sub { font-size: 11px; color: #888; margin-bottom: 6px; font-weight: 600; }
+.sub.top { color: #2e7d32; }
+.sub.down { color: #c62828; }
+.up-note { color: #e53935; font-weight: 700; margin-left: 2px; }  /* 🆕 台股規則: 紅色 = 好事 */
+.down-note { color: #2e7d32; font-weight: 700; margin-left: 2px; }  /* 🆕 台股規則: 綠色 = 壞事 */
+.legend { font-size: 11px; color: #888; margin-top: 6px; }
+.portfolio-section table { font-size: 12px; }
+.portfolio-section th, .portfolio-section td { padding: 3px 4px; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.portfolio-section .portfolio-table { min-width: 680px; }
+.portfolio-section .portfolio-table th:first-child,
+.portfolio-section .portfolio-table td:first-child { position: sticky; left: 0; z-index: 3; background: #fff; box-shadow: 2px 0 3px rgba(0,0,0,0.08); }
+.portfolio-section .portfolio-table th:nth-child(2),
+.portfolio-section .portfolio-table td:nth-child(2) { position: sticky; left: 60px; z-index: 3; background: #fff; box-shadow: 2px 0 3px rgba(0,0,0,0.08); }
+.portfolio-section .portfolio-table tbody tr:nth-child(even) td:first-child,
+.portfolio-section .portfolio-table tbody tr:nth-child(even) td:nth-child(2) { background: #f0f4ff; }
+.portfolio-section .portfolio-table th:first-child { background: #1a4db8; color: white; }
+.portfolio-section .portfolio-table th:nth-child(2) { background: #1a4db8; color: white; }
+footer { font-size: 11px; color: #888; text-align: right; margin-top: 16px; border-top: 1px solid #c8d8f0; padding-top: 6px; }
+@media (max-width: 600px) {
+  .row { flex-direction: column; }
+  body { font-size: 16px; }
+  table { font-size: 13px; }
+  th, td { padding: 3px 4px; }
+}
+</style></head><body><div class="wrap">
+<h1>📊 2026/12/08 外本比 / 投本比</h1>
+
+<section>
+<h2>🏆 外資買賣超</h2>
+<div class="row">
+<div class="col">
+<div class="sub top">▲ 買超 Top 15（外本比 高→低）</div>
+<table><thead><tr><th>#</th><th>代號</th><th>名稱</th><th>買賣超</th><th>外本比</th></tr></thead><tbody>
+<tr><td>1</td><td>6199</td><td>天品</td><td>2.3千</td><td><span class="badge red">3.78%</span></td></tr>
+<tr><td>2</td><td>2254</td><td>巨鎧精密-創</td><td>1.9千</td><td><span class="badge red">3.02%</span></td></tr>
+<tr><td>3</td><td>6245</td><td>立端</td><td>2.6千</td><td><span class="badge orange">1.79%</span></td></tr>
+<tr><td>4</td><td>6697</td><td>東捷資訊</td><td>432</td><td><span class="badge orange">1.58%</span></td></tr>
+<tr><td>5</td><td>5490</td><td>同亨</td><td>1.1千</td><td><span class="badge gray">1.15%</span></td></tr>
+<tr><td>6</td><td>6538</td><td>倉和</td><td>423</td><td><span class="badge gray">1.07%</span></td></tr>
+<tr><td>7</td><td>6690</td><td>安碁資訊</td><td>311</td><td><span class="badge gray">1.04%</span></td></tr>
+<tr><td>8</td><td>3529</td><td>力旺</td><td>628</td><td><span class="badge gray">0.84%</span></td></tr>
+<tr><td>9</td><td>6805</td><td>富世達</td><td>511</td><td><span class="badge gray">0.75%</span></td></tr>
+<tr><td>10</td><td>4903</td><td>聯光通</td><td>634</td><td><span class="badge gray">0.60%</span></td></tr>
+<tr><td>11</td><td>3163</td><td>波若威</td><td>547</td><td><span class="badge gray">0.58%</span></td></tr>
+<tr><td>12</td><td>3029</td><td>零壹</td><td>876</td><td><span class="badge gray">0.56%</span></td></tr>
+<tr><td>13</td><td>6672</td><td>騰輝電子-KY</td><td>462</td><td><span class="badge gray">0.56%</span></td></tr>
+<tr><td>14</td><td>3665</td><td>貿聯-KY</td><td>1.1千</td><td><span class="badge gray">0.55%</span></td></tr>
+<tr><td>15</td><td>2033</td><td>佳大</td><td>433</td><td><span class="badge gray">0.54%</span></td></tr>
+</tbody></table></div>
+<div class="col">
+<div class="sub down">▼ 賣超 Tail 15（外本比 低→高）</div>
+<table><thead><tr><th>#</th><th>代號</th><th>名稱</th><th>買賣超</th><th>外本比</th></tr></thead><tbody>
+<tr><td>1</td><td>2355</td><td>敬鵬</td><td>-1.9萬</td><td><span class="badge green">-4.81%</span></td></tr>
+<tr><td>2</td><td>1416</td><td>廣豐</td><td>-5.0千</td><td><span class="badge blue">-2.68%</span></td></tr>
+<tr><td>3</td><td>3715</td><td>定穎投控</td><td>-5.3千</td><td><span class="badge blue">-1.86%</span></td></tr>
+<tr><td>4</td><td>6834</td><td>天二科技</td><td>-1.1千</td><td><span class="badge gray">-1.16%</span></td></tr>
+<tr><td>5</td><td>4916</td><td>事欣科</td><td>-1.4千</td><td><span class="badge gray">-1.14%</span></td></tr>
+<tr><td>6</td><td>6533</td><td>晶心科</td><td>-477</td><td><span class="badge gray">-0.83%</span></td></tr>
+<tr><td>7</td><td>2030</td><td>彰源</td><td>-2.3千</td><td><span class="badge gray">-0.81%</span></td></tr>
+<tr><td>8</td><td>2413</td><td>環科</td><td>-954</td><td><span class="badge gray">-0.75%</span></td></tr>
+<tr><td>9</td><td>3617</td><td>碩天</td><td>-673</td><td><span class="badge gray">-0.71%</span></td></tr>
+<tr><td>10</td><td>3605</td><td>宏致</td><td>-1.2千</td><td><span class="badge gray">-0.66%</span></td></tr>
+<tr><td>11</td><td>2464</td><td>盟立</td><td>-1.4千</td><td><span class="badge gray">-0.63%</span></td></tr>
+<tr><td>12</td><td>4576</td><td>大銀微系統</td><td>-726</td><td><span class="badge gray">-0.61%</span></td></tr>
+<tr><td>13</td><td>6426</td><td>統新</td><td>-216</td><td><span class="badge gray">-0.56%</span></td></tr>
+<tr><td>14</td><td>2465</td><td>麗臺</td><td>-527</td><td><span class="badge gray">-0.56%</span></td></tr>
+<tr><td>15</td><td>2468</td><td>華經</td><td>-370</td><td><span class="badge gray">-0.53%</span></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section>
+<h2>🏆 投信買賣超</h2>
+<div class="row">
+<div class="col">
+<div class="sub top">▲ 買超 Top 15（投本比 高→低）</div>
+<table><thead><tr><th>#</th><th>代號</th><th>名稱</th><th>買賣超</th><th>投本比</th></tr></thead><tbody>
+<tr><td>1</td><td>3529</td><td>力旺</td><td>782</td><td><span class="badge red">1.05%</span></td></tr>
+<tr><td>2</td><td>1815</td><td>富喬</td><td>2.2千</td><td><span class="badge orange">0.36%</span></td></tr>
+<tr><td>3</td><td>2455</td><td>全新</td><td>664</td><td><span class="badge orange">0.35%</span></td></tr>
+<tr><td>4</td><td>1727</td><td>中華化</td><td>450</td><td><span class="badge orange">0.32%</span></td></tr>
+<tr><td>5</td><td>8358</td><td>金居</td><td>702</td><td><span class="badge orange">0.28%</span></td></tr>
+<tr><td>6</td><td>1477</td><td>聚陽</td><td>595</td><td><span class="badge orange">0.24%</span></td></tr>
+<tr><td>7</td><td>3491</td><td>昇達科</td><td>132</td><td><span class="badge gray">0.19%</span></td></tr>
+<tr><td>8</td><td>6515</td><td>穎崴</td><td>61</td><td><span class="badge gray">0.17%</span></td></tr>
+<tr><td>9</td><td>6715</td><td>嘉基</td><td>114</td><td><span class="badge gray">0.15%</span></td></tr>
+<tr><td>10</td><td>5263</td><td>智崴</td><td>120</td><td><span class="badge gray">0.15%</span></td></tr>
+<tr><td>11</td><td>4939</td><td>亞電</td><td>149</td><td><span class="badge gray">0.15%</span></td></tr>
+<tr><td>12</td><td>6285</td><td>啟碁</td><td>733</td><td><span class="badge gray">0.15%</span></td></tr>
+<tr><td>13</td><td>6117</td><td>迎廣</td><td>138</td><td><span class="badge gray">0.15%</span></td></tr>
+<tr><td>14</td><td>5274</td><td>信驊</td><td>60</td><td><span class="badge gray">0.14%</span></td></tr>
+<tr><td>15</td><td>2049</td><td>上銀</td><td>500</td><td><span class="badge gray">0.14%</span></td></tr>
+</tbody></table></div>
+<div class="col">
+<div class="sub down">▼ 賣超 Tail 15（投本比 低→高）</div>
+<table><thead><tr><th>#</th><th>代號</th><th>名稱</th><th>買賣超</th><th>投本比</th></tr></thead><tbody>
+<tr><td>1</td><td>3665</td><td>貿聯-KY</td><td>-1.3千</td><td><span class="badge green">-0.66%</span></td></tr>
+<tr><td>2</td><td>6805</td><td>富世達</td><td>-317</td><td><span class="badge blue">-0.46%</span></td></tr>
+<tr><td>3</td><td>2368</td><td>金像電</td><td>-2.4千</td><td><span class="badge blue">-0.45%</span></td></tr>
+<tr><td>4</td><td>3189</td><td>景碩</td><td>-1.4千</td><td><span class="badge blue">-0.26%</span></td></tr>
+<tr><td>5</td><td>3026</td><td>禾伸堂</td><td>-387</td><td><span class="badge blue">-0.23%</span></td></tr>
+<tr><td>6</td><td>1560</td><td>中砂</td><td>-349</td><td><span class="badge blue">-0.23%</span></td></tr>
+<tr><td>7</td><td>8046</td><td>南電</td><td>-1.2千</td><td><span class="badge gray">-0.19%</span></td></tr>
+<tr><td>8</td><td>2633</td><td>台灣高鐵</td><td>-4.3千</td><td><span class="badge gray">-0.17%</span></td></tr>
+<tr><td>9</td><td>3450</td><td>聯鈞</td><td>-239</td><td><span class="badge gray">-0.16%</span></td></tr>
+<tr><td>10</td><td>3037</td><td>欣興</td><td>-2.2千</td><td><span class="badge gray">-0.14%</span></td></tr>
+<tr><td>11</td><td>3532</td><td>台勝科</td><td>-481</td><td><span class="badge gray">-0.12%</span></td></tr>
+<tr><td>12</td><td>6531</td><td>愛普*</td><td>-208</td><td><span class="badge gray">-0.12%</span></td></tr>
+<tr><td>13</td><td>4958</td><td>臻鼎-KY</td><td>-869</td><td><span class="badge gray">-0.08%</span></td></tr>
+<tr><td>14</td><td>6239</td><td>力成</td><td>-546</td><td><span class="badge gray">-0.07%</span></td></tr>
+<tr><td>15</td><td>2312</td><td>金寶</td><td>-1.1千</td><td><span class="badge gray">-0.07%</span></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="portfolio-section">
+<h2>🏠 庫存股 / 觀察股 法人動態</h2>
+<div class="sub">🏠 庫存股（持倉）</div>
+<div class="table-scroll">
+<table class="portfolio-table"><thead><tr><th>代號</th><th>名稱</th><th>外(張)</th><th>外本比</th><th>投(張)</th><th>投本比</th><th>外20日</th><th>投20日</th></tr></thead><tbody>
+<tr><td>6153</td><td>嘉聯益</td><td>414</td><td><span class="badge gray">0.07%</span></td><td>0</td><td><span class="badge gray">0.00%</span></td><td><span class="down-note">-2,540▼</span></td><td>+0</td></tr>
+<tr><td>2349</td><td>錸德</td><td>-5</td><td><span class="badge gray">-0.00%</span></td><td>0</td><td><span class="badge gray">0.00%</span></td><td><span class="down-note">-2,701▼</span></td><td>+0</td></tr>
+<tr><td>1301</td><td>台塑</td><td>2.2千<span class='up-note'>▲</span></td><td><span class="badge gray">0.04%</span></td><td>14</td><td><span class="badge gray">0.00%</span></td><td><span class="down-note">-19,520▼</span></td><td><span class="up-note">+11,785▲</span></td></tr>
+<tr><td>2609</td><td>陽明</td><td>2.3千<span class='up-note'>▲</span></td><td><span class="badge gray">0.07%</span></td><td>-20</td><td><span class="badge gray">-0.00%</span></td><td><span class="up-note">+19,954▲</span></td><td><span class="up-note">+1,519▲</span></td></tr>
+<tr><td>5904</td><td>寶雅</td><td>430</td><td><span class="badge gray">0.04%</span></td><td>0</td><td><span class="badge gray">0.00%</span></td><td><span class="up-note">+9,839▲</span></td><td><span class="up-note">+270▲</span></td></tr></tbody></table></div>
+<div class="sub">🏠 觀察股</div>
+<div class="table-scroll">
+<table class="portfolio-table"><thead><tr><th>代號</th><th>名稱</th><th>外(張)</th><th>外本比</th><th>投(張)</th><th>投本比</th><th>外20日</th><th>投20日</th></tr></thead><tbody>
+<tr><td>2887</td><td>台新新光金</td><td>-2.4千<span class='down-note'>▼</span></td><td><span class="badge gray">-0.01%</span></td><td>1.0千<span class='up-note'>▲</span></td><td><span class="badge gray">0.00%</span></td><td><span class="down-note">-24,212▼</span></td><td><span class="down-note">-13,474▼</span></td></tr>
+<tr><td>3062</td><td>建漢</td><td>215</td><td><span class="badge gray">0.07%</span></td><td>0</td><td><span class="badge gray">0.00%</span></td><td><span class="up-note">+700▲</span></td><td><span class="up-note">+10▲</span></td></tr>
+<tr><td>3481</td><td>群創</td><td>1.2萬<span class='up-note'>▲</span></td><td><span class="badge gray">0.15%</span></td><td>13</td><td><span class="badge gray">0.00%</span></td><td><span class="up-note">+49,962▲</span></td><td><span class="down-note">-2,245▼</span></td></tr>
+<tr><td>3545</td><td>敦泰</td><td>138</td><td><span class="badge gray">0.06%</span></td><td>0</td><td><span class="badge gray">0.00%</span></td><td><span class="down-note">-1,396▼</span></td><td><span class="down-note">-12▼</span></td></tr>
+<tr><td>3645</td><td>達邁</td><td>40</td><td><span class="badge gray">0.03%</span></td><td>0</td><td><span class="badge gray">0.00%</span></td><td><span class="up-note">+746▲</span></td><td>+0</td></tr>
+<tr><td>6239</td><td>力成</td><td>1.8千<span class='up-note'>▲</span></td><td><span class="badge gray">0.24%</span></td><td>-546<span class='down-note'>▼</span></td><td><span class="badge gray">-0.07%</span></td><td><span class="up-note">+7,799▲</span></td><td><span class="up-note">+173▲</span></td></tr>
+<tr><td>6770</td><td>力積電</td><td>5.3千<span class='up-note'>▲</span></td><td><span class="badge gray">0.11%</span></td><td>7</td><td><span class="badge gray">0.00%</span></td><td><span class="down-note">-26,762▼</span></td><td><span class="down-note">-5,408▼</span></td></tr>
+<tr><td>3653</td><td>健策</td><td>162</td><td><span class="badge gray">0.11%</span></td><td>-0</td><td><span class="badge gray">-0.00%</span></td><td><span class="up-note">+492▲</span></td><td><span class="up-note">+897▲</span></td></tr>
+<tr><td>3017</td><td>奇鋐</td><td>-251</td><td><span class="badge gray">-0.06%</span></td><td>64</td><td><span class="badge gray">0.02%</span></td><td><span class="down-note">-4,854▼</span></td><td><span class="up-note">+5,359▲</span></td></tr>
+<tr><td>3324</td><td>雙鴻</td><td>382</td><td><span class="badge gray">0.41%</span></td><td>0</td><td><span class="badge gray">0.00%</span></td><td><span class="up-note">+5,751▲</span></td><td><span class="up-note">+20▲</span></td></tr>
+<tr><td>2881</td><td>富邦金</td><td>-1.6千<span class='down-note'>▼</span></td><td><span class="badge gray">-0.01%</span></td><td>140</td><td><span class="badge gray">0.00%</span></td><td><span class="down-note">-17,951▼</span></td><td><span class="up-note">+24,365▲</span></td></tr>
+<tr><td>6147</td><td>頎邦</td><td>2.8千<span class='up-note'>▲</span></td><td><span class="badge gray">0.37%</span></td><td>0</td><td><span class="badge gray">0.00%</span></td><td><span class="up-note">+38,119▲</span></td><td><span class="up-note">+3,250▲</span></td></tr>
+<tr><td>2009</td><td>第一銅</td><td>100</td><td><span class="badge gray">0.03%</span></td><td>0</td><td><span class="badge gray">0.00%</span></td><td><span class="up-note">+355▲</span></td><td>+0</td></tr>
+<tr><td>2409</td><td>友達</td><td>-1.4千<span class='down-note'>▼</span></td><td><span class="badge gray">-0.02%</span></td><td>15</td><td><span class="badge gray">0.00%</span></td><td><span class="up-note">+20,195▲</span></td><td><span class="up-note">+7,157▲</span></td></tr>
+<tr><td>6442</td><td>光聖</td><td>217</td><td><span class="badge gray">0.27%</span></td><td>-48</td><td><span class="badge gray">-0.06%</span></td><td><span class="down-note">-38▼</span></td><td><span class="up-note">+651▲</span></td></tr>
+<tr><td>7749</td><td>意騰-KY</td><td>8</td><td><span class="badge gray">0.02%</span></td><td>0</td><td><span class="badge gray">0.00%</span></td><td><span class="up-note">+271▲</span></td><td><span class="down-note">-53▼</span></td></tr>
+<tr><td>2455</td><td>全新光電</td><td>-362</td><td><span class="badge gray">-0.19%</span></td><td>664<span class='up-note'>▲</span></td><td><span class="badge orange">0.35%</span></td><td><span class="down-note">-1,662▼</span></td><td><span class="up-note">+4,195▲</span></td></tr>
+<tr><td>3105</td><td>穩懋</td><td>0</td><td><span class="badge gray">0.00%</span></td><td>468</td><td><span class="badge gray">0.11%</span></td><td><span class="up-note">+19,520▲</span></td><td><span class="up-note">+20,888▲</span></td></tr></tbody></table></div>
+<div class="legend">
+<span class="badge red">▲</span> 大額買超（台股紅色） / <span class="badge green">▼</span> 大額賣超（台股綠色）（外資 &gt;1,000張 / 投信 &gt;500張）
+</div>
+</section>
+
+<footer>資料來源：證交所 │ 生成時間 2026/12/08 16:30 (Asia/Taipei)</footer>
+</div></body></html>
