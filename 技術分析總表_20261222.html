@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>技術分析總表 2026/12/22</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg: #eef3fa;
+    --surface: #ffffff;
+    --surface2: #ddeaf8;
+    --border: #b8d0ed;
+    --header-bg: #0d47a1;
+    --header-text: #ffffff;
+    --accent: #1565c0;
+    --accent2: #0d47a1;
+    --accent-light: #1976d2;
+    --grp-bg: #e8f0fe;
+    --grp-text: #1a3a8f;
+    --grp-watch-bg: #e8f0fe;
+    --grp-watch-text: #1a3a8f;
+  --grp-hold-bg: #fff3e0;
+    --grp-hold-text: #b45309;
+    --up: #c62828;
+    --dn: #1a7a52;
+    --neutral: #4a6a8a;
+    --warn: #b45309;
+    --bull: #1a7a52;
+    --bear: #c62828;
+    --text: #0a1628;
+    --text-dim: #1e3a5f;
+    --text-muted: #4a6a8a;
+    --shadow: 0 2px 12px rgba(21,101,192,0.10);
+    --shadow-lg: 0 6px 28px rgba(21,101,192,0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: clamp(12px, 3vw, 28px);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: linear-gradient(135deg, #0d47a1 0%, #1565c0 55%, #1976d2 100%);
+    border-radius: 16px;
+    padding: clamp(16px,3vw,28px) clamp(18px,4vw,32px);
+    margin-bottom: 18px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .page-header h2 {
+    font-size: clamp(16px, 3.5vw, 24px);
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .page-header p {
+    font-size: clamp(11px, 1.8vw, 13px);
+    color: rgba(255,255,255,0.80);
+    position: relative;
+  }
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    position: relative;
+  }
+  .badge {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    font-size: 11px;
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+
+  /* ── SORT HINT ── */
+  .sort-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+    padding: 7px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    flex-wrap: wrap;
+  }
+  .sort-hint .hint-icon { font-size: 14px; }
+
+  /* ── SCROLL HINT (mobile) ── */
+  .scroll-hint {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+    padding: 7px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+  }
+  @media(max-width: 768px) { .scroll-hint { display: flex; } }
+
+  /* ── TABLE WRAPPER ── */
+  .table-wrap {
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .scroll-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--surface2);
+  }
+  .scroll-wrap::-webkit-scrollbar { height: 6px; }
+  .scroll-wrap::-webkit-scrollbar-track { background: var(--surface2); }
+  .scroll-wrap::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+  /* ── TABLE ── */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 1100px;
+  }
+
+  /* Header row */
+  thead tr th {
+    background: var(--header-bg);
+    color: var(--header-text);
+    font-size: clamp(11px, 1.5vw, 13px);
+    font-weight: 700;
+    padding: clamp(3px,0.45vw,4px) clamp(2.5px,0.35vw,3.5px);
+    text-align: center;
+    border-bottom: 2px solid rgba(255,255,255,0.15);
+    border-right: 1px solid rgba(255,255,255,0.10);
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    user-select: none;
+  }
+  thead tr th.sortable {
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  thead tr th.sortable:hover {
+    background: #1a5fcc;
+  }
+  /* 2026-07-03 Ethan 優化:手機自適應含左右橫移 → 結論欄単行 + ellipsis + hover title */
+  td.conclusion {
+    white-space: nowrap;
+    max-width: clamp(140px, 12vw, 200px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+    cursor: help;
+  }
+  thead tr th.sort-asc,
+  thead tr th.sort-desc {
+    background: #0a3a8f;
+  }
+  .sort-icon {
+    display: inline-block;
+    margin-left: 5px;
+    font-size: 10px;
+    opacity: 0.55;
+    vertical-align: middle;
+    transition: opacity 0.15s;
+  }
+  th.sortable:hover .sort-icon { opacity: 0.9; }
+  th.sort-asc .sort-icon,
+  th.sort-desc .sort-icon { opacity: 1; color: #64b5f6; }
+
+  thead tr th:last-child { border-right: none; }
+
+  /* Body cells */
+  tbody td {
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid #e2ecf8;
+    padding: clamp(2.5px,0.4vw,4px) clamp(2px,0.3vw,3.5px);
+    text-align: center;
+    font-size: clamp(13px, 1.8vw, 15px);
+    color: var(--text-dim);
+    vertical-align: middle;
+    transition: background 0.15s;
+  }
+  tbody td:last-child { border-right: none; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #f0f6ff; }
+
+  /* Sticky first two columns */
+  tbody td:nth-child(1),
+  tbody td:nth-child(2),
+  thead th:nth-child(1),
+  thead th:nth-child(2) {
+    position: sticky;
+    z-index: 1;
+  }
+  tbody td:nth-child(1), thead th:nth-child(1) { left: 0; min-width: 54px; }
+  tbody td:nth-child(2), thead th:nth-child(2) { left: 54px; min-width: 92px; }
+  tbody td:nth-child(1), tbody td:nth-child(2) { background: #f7faff; }
+  tbody tr:hover td:nth-child(1),
+  tbody tr:hover td:nth-child(2) { background: #e8f0fe; }
+  thead th:nth-child(1), thead th:nth-child(2) { z-index: 3; }
+
+  /* Number font */
+  .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: clamp(13px, 1.9vw, 15px);
+  }
+
+  /* Color classes */
+  .up      { color: var(--up);   font-weight: 700; }
+  .dn      { color: var(--dn);   font-weight: 700; }
+  .neutral { color: var(--neutral); }
+  .warn    { color: var(--warn); font-weight: 600; }
+  .bull    { color: var(--bull); font-weight: 700; }
+  .bear    { color: var(--bear); font-weight: 700; }
+
+  /* Group rows */
+  .grp td {
+    background: var(--grp-bg) !important;
+    color: var(--grp-text);
+    font-weight: 800;
+    text-align: left;
+    padding: 10px 16px;
+    font-size: clamp(12px, 1.8vw, 14px);
+    border-bottom: 2px solid #b8c8f0;
+    letter-spacing: 0.5px;
+  }
+  .grp-hold td {
+    background: var(--grp-hold-bg) !important;
+    color: var(--grp-hold-text);
+    font-weight: 800;
+    text-align: left;
+    padding: 10px 16px;
+    font-size: clamp(12px, 1.8vw, 14px);
+    border-bottom: 2px solid #f0d0a0;
+    letter-spacing: 0.5px;
+  }
+
+.grp-watch td {
+    background: var(--grp-watch-bg) !important;
+    color: var(--grp-watch-text);
+    font-weight: 800;
+    text-align: left;
+    padding: 10px 16px;
+    font-size: clamp(12px, 1.8vw, 14px);
+    border-bottom: 2px solid #b8c8f0;
+    letter-spacing: 0.5px;
+  }
+
+.grp-select td {
+    background: var(--grp-bg) !important;
+    color: var(--grp-text);
+    font-weight: 800;
+    text-align: left;
+    padding: 10px 16px;
+    font-size: clamp(12px, 1.8vw, 14px);
+    border-bottom: 2px solid #b8c8f0;
+    letter-spacing: 0.5px;
+  }
+
+  /* Hold tag */
+  .hold-tag {
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-right: 3px;
+  }
+
+  /* Score badges */
+  .score-best { background: #1a7a52; color: #fff; padding: 3px 9px; border-radius: 12px; font-weight: 800; font-size: clamp(12px,1.8vw,14px); font-family: 'JetBrains Mono', monospace; }
+  .score-good { background: #2ecc71; color: #fff; padding: 3px 9px; border-radius: 12px; font-weight: 800; font-size: clamp(12px,1.8vw,14px); font-family: 'JetBrains Mono', monospace; }
+  .score-avg  { background: #b45309; color: #fff; padding: 3px 9px; border-radius: 12px; font-weight: 800; font-size: clamp(12px,1.8vw,14px); font-family: 'JetBrains Mono', monospace; }
+  .score-bad  { background: #c62828; color: #fff; padding: 3px 9px; border-radius: 12px; font-weight: 800; font-size: clamp(12px,1.8vw,14px); font-family: 'JetBrains Mono', monospace; }
+
+  /* Trend pill */
+  .trend-pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: clamp(11px,1.5vw,12px);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .trend-bull    { background: #e3f4ec; color: #1a7a52; border: 1px solid #a7d9bc; }
+  .trend-bear    { background: #fdecea; color: #c62828; border: 1px solid #f5b8b8; }
+  .trend-neutral { background: #eef3fa; color: #4a6a8a; border: 1px solid #b8d0ed; }
+
+  /* Result icon */
+  .result-up, .result-dn, .result-flat { font-size: clamp(16px,2.5vw,20px); }
+
+  /* Error row */
+  .err-row td { color: #c62828; font-size: 12px; font-style: italic; }
+
+  /* Active sort column highlight */
+  tbody tr:not(.grp-hold):not(.grp-watch):not(.grp-select):not(.err-row) td.sort-col {
+    background: #f0f6ff;
+  }
+
+  /* Footer */
+  .page-footer {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .page-footer span { color: var(--accent); font-weight: 600; }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    margin-bottom: 10px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 9px;
+  }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Reset sort button */
+  .reset-sort-btn {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.18s;
+    margin-left: auto;
+  }
+  .reset-sort-btn:hover { background: var(--accent2); }
+  .reset-sort-btn.visible { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <h2>📊 技術分析總表 2026/12/22</h2>
+  <p>27檔個股 · 代碼 / 名稱 / 收盤 / 漲跌 / 漲跌% / 主力成本 / MA5 / MA排列 / 趨勢 / KD / RSI / MACD / 量比 / 60日高 · 分析：Nova AI</p>
+  <div class="header-badges">
+    <span class="badge">📅 2026/12/22</span>
+    <span class="badge">📈 選股池 20檔</span>
+    <span class="badge">👁️ 觀察池 7檔</span>
+    <span class="badge">⏰ 2026/12/22 05:30</span>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#1a7a52"></div>多頭 / 上漲</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#c62828"></div>空頭 / 下跌</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#b45309"></div>中性 / 警示</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#1a7a52"></div>評分 4.5 最佳</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#c62828"></div>評分 ≤ 2.0 偏弱</div>
+  <div class="legend-item"><span>🏠 = 庫存股</span></div>
+</div>
+
+<!-- HINTS ROW -->
+<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center;">
+  <div class="sort-hint">
+    <span class="hint-icon">↕️</span>
+    點擊欄位標題可排序，再次點擊切換升冪／降冪
+  </div>
+  <div class="scroll-hint">← 左右滑動查看完整欄位 →</div>
+  <button class="reset-sort-btn" id="resetBtn" onclick="resetSort()">✕ 重設排序</button>
+</div>
+
+<!-- TABLE -->
+<div class="table-wrap">
+  <div class="scroll-wrap">
+    <table id="mainTable">
+      <thead>
+        <tr>
+          <th class="sortable" data-col="0" data-type="num">代碼 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="1" data-type="str">名稱 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="2" data-type="num">收盤價 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="3" data-type="num">漲跌 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="4" data-type="num">漲跌% <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="5" data-type="num">主力成本 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="6" data-type="num">MA5 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="7" data-type="str">MA排列 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="8" data-type="str">趨勢 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="9" data-type="num">K <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="10" data-type="num">D <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="11" data-type="num">RSI <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="12" data-type="num">BIAS5 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="13" data-type="num">BIAS20 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="14" data-type="str">MACD <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="15" data-type="num">量比 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="16" data-type="num">60日高 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="17" data-type="str">結論Icon <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="18" data-type="num">評分 <span class="sort-icon">⇅</span></th>
+          <th class="sortable" data-col="19" data-type="str">結論 <span class="sort-icon">⇅</span></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+                <tr class="grp-hold"><td colspan="20">🏠 持股分析</td></tr>
+        <tr data-0="6153" data-1="嘉聯益" data-2="12.95" data-3="0.00" data-4="0.00" data-5="16.47" data-6="12.58" data-7="空頭" data-8="空頭" data-9="24.90" data-10="17.90" data-11="42.63" data-12="2.94" data-13="-3.63" data-14="-0.68" data-15="0.79" data-16="21.45" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>6153</td>
+          <td><span class="hold-tag">🏠</span>嘉聯益</td>
+          <td class="num">12.95</td>
+          <td class="neutral">0.00</td>
+          <td class="neutral">0.00</td>
+          <td class="num">16.47</td>
+          <td class="num">12.58</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">24.90</td>
+          <td class="num">17.90</td>
+          <td class="num">42.63</td>
+          <td class="num">2.94</td>
+          <td class="num">-3.63</td>
+          <td class="down">-0.68</td>
+          <td class="neutral">0.79</td>
+          <td class="neutral">21.45</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="2349" data-1="錸德" data-2="8.52" data-3="0.17" data-4="2.04" data-5="10.48" data-6="8.24" data-7="空頭" data-8="空頭" data-9="21.30" data-10="16.90" data-11="38.27" data-12="1.36" data-13="-5.34" data-14="-0.37" data-15="1.04" data-16="13.40" data-17="🔴離場" data-18="2.5" data-19="技術面偏弱,停損紀律嚴守">
+          <td>2349</td>
+          <td><span class="hold-tag">🏠</span>錸德</td>
+          <td class="num">8.52</td>
+          <td class="up">0.17</td>
+          <td class="neutral">2.04</td>
+          <td class="num">10.48</td>
+          <td class="num">8.24</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">21.30</td>
+          <td class="num">16.90</td>
+          <td class="num">38.27</td>
+          <td class="num">1.36</td>
+          <td class="num">-5.34</td>
+          <td class="down">-0.37</td>
+          <td class="neutral">1.04</td>
+          <td class="neutral">13.40</td>
+          <td class="result-up">🔴離場</td>
+          <td><span class="score-bad">2.5</span></td>
+          <td class="conclusion" title="技術面偏弱,停損紀律嚴守">技術面偏弱,停損紀律嚴守</td>
+        </tr>
+        <tr data-0="1301" data-1="台塑" data-2="61.10" data-3="3.40" data-4="5.89" data-5="63.88" data-6="55.94" data-7="空頭" data-8="空頭" data-9="32.30" data-10="23.00" data-11="43.53" data-12="3.15" data-13="-2.32" data-14="-2.58" data-15="0.80" data-16="88.90" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>1301</td>
+          <td><span class="hold-tag">🏠</span>台塑</td>
+          <td class="num">61.10</td>
+          <td class="up">3.40</td>
+          <td class="neutral">5.89</td>
+          <td class="num">63.88</td>
+          <td class="num">55.94</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">32.30</td>
+          <td class="num">23.00</td>
+          <td class="num">43.53</td>
+          <td class="num">3.15</td>
+          <td class="num">-2.32</td>
+          <td class="down">-2.58</td>
+          <td class="neutral">0.80</td>
+          <td class="neutral">88.90</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="2609" data-1="陽明" data-2="60.30" data-3="1.60" data-4="2.73" data-5="56.98" data-6="57.32" data-7="糾結" data-8="多頭" data-9="72.50" data-10="59.70" data-11="53.69" data-12="2.41" data-13="3.38" data-14="-0.30" data-15="1.12" data-16="65.00" data-17="🟡佳" data-18="4.0" data-19="技術面向多,回調伺機進場">
+          <td>2609</td>
+          <td><span class="hold-tag">🏠</span>陽明</td>
+          <td class="num">60.30</td>
+          <td class="up">1.60</td>
+          <td class="neutral">2.73</td>
+          <td class="num">56.98</td>
+          <td class="num">57.32</td>
+          <td class="num">糾結</td>
+          <td><span class="trend-pill trend-bull">多頭</span></td>
+          <td class="num">72.50</td>
+          <td class="num">59.70</td>
+          <td class="num">53.69</td>
+          <td class="num">2.41</td>
+          <td class="num">3.38</td>
+          <td class="down">-0.30</td>
+          <td class="neutral">1.12</td>
+          <td class="neutral">65.00</td>
+          <td class="result-up">🟡佳</td>
+          <td><span class="score-good">4.0</span></td>
+          <td class="conclusion" title="技術面向多,回調伺機進場">技術面向多,回調伺機進場</td>
+        </tr>
+        <tr data-0="00637L" data-1="元大滬深300正2" data-2="16.21" data-3="-0.01" data-4="-0.06" data-5="18.51" data-6="16.13" data-7="空頭" data-8="中性" data-9="60.70" data-10="42.70" data-11="49.36" data-12="0.58" data-13="0.11" data-14="-0.08" data-15="1.24" data-16="21.91" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>00637L</td>
+          <td><span class="hold-tag">🏠</span>元大滬深300正2</td>
+          <td class="num">16.21</td>
+          <td class="dn">-0.01</td>
+          <td class="neutral">-0.06</td>
+          <td class="num">18.51</td>
+          <td class="num">16.13</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-neutral">中性</span></td>
+          <td class="num">60.70</td>
+          <td class="num">42.70</td>
+          <td class="num">49.36</td>
+          <td class="num">0.58</td>
+          <td class="num">0.11</td>
+          <td class="down">-0.08</td>
+          <td class="neutral">1.24</td>
+          <td class="neutral">21.91</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="00882" data-1="中信中國高股息" data-2="15.28" data-3="-0.10" data-4="-0.65" data-5="15.06" data-6="15.24" data-7="多頭" data-8="多頭" data-9="85.10" data-10="68.60" data-11="55.57" data-12="0.91" data-13="1.26" data-14="0.01" data-15="0.43" data-16="15.68" data-17="🟡佳" data-18="4.0" data-19="技術面向多,回調伺機進場">
+          <td>00882</td>
+          <td><span class="hold-tag">🏠</span>中信中國高股息</td>
+          <td class="num">15.28</td>
+          <td class="dn">-0.10</td>
+          <td class="neutral">-0.65</td>
+          <td class="num">15.06</td>
+          <td class="num">15.24</td>
+          <td class="num">多頭</td>
+          <td><span class="trend-pill trend-bull">多頭</span></td>
+          <td class="num">85.10</td>
+          <td class="num">68.60</td>
+          <td class="num">55.57</td>
+          <td class="num">0.91</td>
+          <td class="num">1.26</td>
+          <td class="up">0.01</td>
+          <td class="neutral">0.43</td>
+          <td class="neutral">15.68</td>
+          <td class="result-up">🟡佳</td>
+          <td><span class="score-good">4.0</span></td>
+          <td class="conclusion" title="技術面向多,回調伺機進場">技術面向多,回調伺機進場</td>
+        </tr>
+        <tr data-0="5904" data-1="寶雅" data-2="59.50" data-3="0.20" data-4="0.34" data-5="71.26" data-6="60.54" data-7="空頭" data-8="空頭" data-9="5.70" data-10="13.40" data-11="27.55" data-12="-2.05" data-13="-11.78" data-14="-3.01" data-15="0.57" data-16="87.10" data-17="🔴離場" data-18="2.0" data-19="技術面極弱,避免持有">
+          <td>5904</td>
+          <td><span class="hold-tag">🏠</span>寶雅</td>
+          <td class="num">59.50</td>
+          <td class="up">0.20</td>
+          <td class="neutral">0.34</td>
+          <td class="num">71.26</td>
+          <td class="num">60.54</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">5.70</td>
+          <td class="num">13.40</td>
+          <td class="num">27.55</td>
+          <td class="num">-2.05</td>
+          <td class="num">-11.78</td>
+          <td class="down">-3.01</td>
+          <td class="neutral">0.57</td>
+          <td class="neutral">87.10</td>
+          <td class="result-up">🔴離場</td>
+          <td><span class="score-bad">2.0</span></td>
+          <td class="conclusion" title="技術面極弱,避免持有">技術面極弱,避免持有</td>
+        </tr>
+        <tr class="grp"><td colspan="20">👁️ 觀察名單</td></tr>
+        <tr data-0="2887" data-1="台新新光金" data-2="31.70" data-3="1.15" data-4="3.76" data-5="37.70" data-6="29.84" data-7="空頭" data-8="空頭" data-9="19.70" data-10="10.40" data-11="34.78" data-12="2.38" data-13="-6.19" data-14="-2.17" data-15="0.97" data-16="44.40" data-17="🔴離場" data-18="2.0" data-19="技術面極弱,避免持有">
+          <td>2887</td>
+          <td>台新新光金</td>
+          <td class="num">31.70</td>
+          <td class="up">1.15</td>
+          <td class="neutral">3.76</td>
+          <td class="num">37.70</td>
+          <td class="num">29.84</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">19.70</td>
+          <td class="num">10.40</td>
+          <td class="num">34.78</td>
+          <td class="num">2.38</td>
+          <td class="num">-6.19</td>
+          <td class="down">-2.17</td>
+          <td class="neutral">0.97</td>
+          <td class="neutral">44.40</td>
+          <td class="result-up">🔴離場</td>
+          <td><span class="score-bad">2.0</span></td>
+          <td class="conclusion" title="技術面極弱,避免持有">技術面極弱,避免持有</td>
+        </tr>
+        <tr data-0="3062" data-1="建漢" data-2="18.50" data-3="0.85" data-4="4.82" data-5="20.41" data-6="16.79" data-7="糾結" data-8="多頭" data-9="65.50" data-10="45.80" data-11="51.83" data-12="5.12" data-13="5.53" data-14="-0.43" data-15="6.38" data-16="25.00" data-17="🟡佳" data-18="4.0" data-19="技術面向多,回調伺機進場">
+          <td>3062</td>
+          <td>建漢</td>
+          <td class="num">18.50</td>
+          <td class="up">0.85</td>
+          <td class="neutral">4.82</td>
+          <td class="num">20.41</td>
+          <td class="num">16.79</td>
+          <td class="num">糾結</td>
+          <td><span class="trend-pill trend-bull">多頭</span></td>
+          <td class="num">65.50</td>
+          <td class="num">45.80</td>
+          <td class="num">51.83</td>
+          <td class="num">5.12</td>
+          <td class="num">5.53</td>
+          <td class="down">-0.43</td>
+          <td class="neutral">6.38</td>
+          <td class="neutral">25.00</td>
+          <td class="result-up">🟡佳</td>
+          <td><span class="score-good">4.0</span></td>
+          <td class="conclusion" title="技術面向多,回調伺機進場">技術面向多,回調伺機進場</td>
+        </tr>
+        <tr data-0="3481" data-1="群創" data-2="32.45" data-3="1.30" data-4="4.17" data-5="46.24" data-6="30.70" data-7="空頭" data-8="空頭" data-9="32.10" data-10="27.30" data-11="41.81" data-12="1.47" data-13="-5.21" data-14="-2.07" data-15="0.68" data-16="69.20" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>3481</td>
+          <td>群創</td>
+          <td class="num">32.45</td>
+          <td class="up">1.30</td>
+          <td class="neutral">4.17</td>
+          <td class="num">46.24</td>
+          <td class="num">30.70</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">32.10</td>
+          <td class="num">27.30</td>
+          <td class="num">41.81</td>
+          <td class="num">1.47</td>
+          <td class="num">-5.21</td>
+          <td class="down">-2.07</td>
+          <td class="neutral">0.68</td>
+          <td class="neutral">69.20</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="3545" data-1="敦泰" data-2="39.15" data-3="1.15" data-4="3.03" data-5="48.01" data-6="36.29" data-7="空頭" data-8="中性" data-9="53.30" data-10="34.40" data-11="45.86" data-12="4.71" data-13="1.13" data-14="-1.96" data-15="0.76" data-16="58.50" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>3545</td>
+          <td>敦泰</td>
+          <td class="num">39.15</td>
+          <td class="up">1.15</td>
+          <td class="neutral">3.03</td>
+          <td class="num">48.01</td>
+          <td class="num">36.29</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-neutral">中性</span></td>
+          <td class="num">53.30</td>
+          <td class="num">34.40</td>
+          <td class="num">45.86</td>
+          <td class="num">4.71</td>
+          <td class="num">1.13</td>
+          <td class="down">-1.96</td>
+          <td class="neutral">0.76</td>
+          <td class="neutral">58.50</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="3645" data-1="達邁" data-2="47.65" data-3="4.30" data-4="9.92" data-5="65.32" data-6="42.12" data-7="空頭" data-8="空頭" data-9="33.00" data-10="24.00" data-11="40.40" data-12="2.92" data-13="-3.12" data-14="-3.33" data-15="2.66" data-16="93.70" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>3645</td>
+          <td>達邁</td>
+          <td class="num">47.65</td>
+          <td class="up">4.30</td>
+          <td class="neutral">9.92</td>
+          <td class="num">65.32</td>
+          <td class="num">42.12</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">33.00</td>
+          <td class="num">24.00</td>
+          <td class="num">40.40</td>
+          <td class="num">2.92</td>
+          <td class="num">-3.12</td>
+          <td class="down">-3.33</td>
+          <td class="neutral">2.66</td>
+          <td class="neutral">93.70</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="6239" data-1="力成" data-2="200.50" data-3="8.00" data-4="4.16" data-5="261.79" data-6="187.30" data-7="空頭" data-8="空頭" data-9="29.40" data-10="22.50" data-11="42.95" data-12="2.78" data-13="-4.66" data-14="-11.23" data-15="1.09" data-16="344.50" data-17="🟡觀望" data-18="3.5" data-19="中性格局,區間操作">
+          <td>6239</td>
+          <td>力成</td>
+          <td class="num">200.50</td>
+          <td class="up">8.00</td>
+          <td class="neutral">4.16</td>
+          <td class="num">261.79</td>
+          <td class="num">187.30</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">29.40</td>
+          <td class="num">22.50</td>
+          <td class="num">42.95</td>
+          <td class="num">2.78</td>
+          <td class="num">-4.66</td>
+          <td class="down">-11.23</td>
+          <td class="neutral">1.09</td>
+          <td class="neutral">344.50</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-good">3.5</span></td>
+          <td class="conclusion" title="中性格局,區間操作">中性格局,區間操作</td>
+        </tr>
+        <tr data-0="6770" data-1="力積電" data-2="49.15" data-3="1.75" data-4="3.69" data-5="64.25" data-6="46.78" data-7="空頭" data-8="空頭" data-9="34.90" data-10="28.10" data-11="42.71" data-12="1.33" data-13="-5.57" data-14="-2.68" data-15="0.68" data-16="79.70" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>6770</td>
+          <td>力積電</td>
+          <td class="num">49.15</td>
+          <td class="up">1.75</td>
+          <td class="neutral">3.69</td>
+          <td class="num">64.25</td>
+          <td class="num">46.78</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">34.90</td>
+          <td class="num">28.10</td>
+          <td class="num">42.71</td>
+          <td class="num">1.33</td>
+          <td class="num">-5.57</td>
+          <td class="down">-2.68</td>
+          <td class="neutral">0.68</td>
+          <td class="neutral">79.70</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="7866" data-1="丹立" data-2="90.20" data-3="0.70" data-4="0.78" data-5="134.62" data-6="89.00" data-7="空頭" data-8="空頭" data-9="18.00" data-10="16.90" data-11="40.17" data-12="1.35" data-13="-5.92" data-14="-6.36" data-15="0.73" data-16="173.25" data-17="🔴離場" data-18="2.5" data-19="技術面偏弱,停損紀律嚴守">
+          <td>7866</td>
+          <td>丹立</td>
+          <td class="num">90.20</td>
+          <td class="up">0.70</td>
+          <td class="neutral">0.78</td>
+          <td class="num">134.62</td>
+          <td class="num">89.00</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">18.00</td>
+          <td class="num">16.90</td>
+          <td class="num">40.17</td>
+          <td class="num">1.35</td>
+          <td class="num">-5.92</td>
+          <td class="down">-6.36</td>
+          <td class="neutral">0.73</td>
+          <td class="neutral">173.25</td>
+          <td class="result-up">🔴離場</td>
+          <td><span class="score-bad">2.5</span></td>
+          <td class="conclusion" title="技術面偏弱,停損紀律嚴守">技術面偏弱,停損紀律嚴守</td>
+        </tr>
+        <tr data-0="3653" data-1="健策" data-2="5220.00" data-3="-205.00" data-4="-3.78" data-5="5116.85" data-6="5152.00" data-7="糾結" data-8="多頭" data-9="71.30" data-10="57.20" data-11="54.34" data-12="5.30" data-13="11.57" data-14="-23.11" data-15="0.75" data-16="7205.00" data-17="🟡佳" data-18="4.0" data-19="技術面向多,回調伺機進場">
+          <td>3653</td>
+          <td>健策</td>
+          <td class="num">5220.00</td>
+          <td class="dn">-205.00</td>
+          <td class="neutral">-3.78</td>
+          <td class="num">5116.85</td>
+          <td class="num">5152.00</td>
+          <td class="num">糾結</td>
+          <td><span class="trend-pill trend-bull">多頭</span></td>
+          <td class="num">71.30</td>
+          <td class="num">57.20</td>
+          <td class="num">54.34</td>
+          <td class="num">5.30</td>
+          <td class="num">11.57</td>
+          <td class="down">-23.11</td>
+          <td class="neutral">0.75</td>
+          <td class="neutral">7205.00</td>
+          <td class="result-up">🟡佳</td>
+          <td><span class="score-good">4.0</span></td>
+          <td class="conclusion" title="技術面向多,回調伺機進場">技術面向多,回調伺機進場</td>
+        </tr>
+        <tr data-0="3017" data-1="奇鋐" data-2="2485.00" data-3="-20.00" data-4="-0.80" data-5="2884.03" data-6="2397.00" data-7="空頭" data-8="中性" data-9="42.00" data-10="26.80" data-11="46.77" data-12="4.51" data-13="-4.20" data-14="-112.00" data-15="0.62" data-16="3685.00" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>3017</td>
+          <td>奇鋐</td>
+          <td class="num">2485.00</td>
+          <td class="dn">-20.00</td>
+          <td class="neutral">-0.80</td>
+          <td class="num">2884.03</td>
+          <td class="num">2397.00</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-neutral">中性</span></td>
+          <td class="num">42.00</td>
+          <td class="num">26.80</td>
+          <td class="num">46.77</td>
+          <td class="num">4.51</td>
+          <td class="num">-4.20</td>
+          <td class="down">-112.00</td>
+          <td class="neutral">0.62</td>
+          <td class="neutral">3685.00</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="3324" data-1="雙鴻" data-2="914.00" data-3="28.00" data-4="3.16" data-5="1132.87" data-6="821.40" data-7="空頭" data-8="中性" data-9="48.50" data-10="33.80" data-11="46.71" data-12="7.86" data-13="3.55" data-14="-67.96" data-15="0.93" data-16="1710.00" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>3324</td>
+          <td>雙鴻</td>
+          <td class="num">914.00</td>
+          <td class="up">28.00</td>
+          <td class="neutral">3.16</td>
+          <td class="num">1132.87</td>
+          <td class="num">821.40</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-neutral">中性</span></td>
+          <td class="num">48.50</td>
+          <td class="num">33.80</td>
+          <td class="num">46.71</td>
+          <td class="num">7.86</td>
+          <td class="num">3.55</td>
+          <td class="down">-67.96</td>
+          <td class="neutral">0.93</td>
+          <td class="neutral">1710.00</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="2881" data-1="富邦金" data-2="129.50" data-3="1.00" data-4="0.78" data-5="140.35" data-6="123.90" data-7="空頭" data-8="中性" data-9="55.50" data-10="31.40" data-11="44.47" data-12="3.71" data-13="-1.38" data-14="-6.32" data-15="0.91" data-16="162.00" data-17="🔴離場" data-18="2.5" data-19="技術面偏弱,停損紀律嚴守">
+          <td>2881</td>
+          <td>富邦金</td>
+          <td class="num">129.50</td>
+          <td class="up">1.00</td>
+          <td class="neutral">0.78</td>
+          <td class="num">140.35</td>
+          <td class="num">123.90</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-neutral">中性</span></td>
+          <td class="num">55.50</td>
+          <td class="num">31.40</td>
+          <td class="num">44.47</td>
+          <td class="num">3.71</td>
+          <td class="num">-1.38</td>
+          <td class="down">-6.32</td>
+          <td class="neutral">0.91</td>
+          <td class="neutral">162.00</td>
+          <td class="result-up">🔴離場</td>
+          <td><span class="score-bad">2.5</span></td>
+          <td class="conclusion" title="技術面偏弱,停損紀律嚴守">技術面偏弱,停損紀律嚴守</td>
+        </tr>
+        <tr data-0="00631L" data-1="元大台灣50正2" data-2="25.51" data-3="1.72" data-4="7.23" data-5="33.41" data-6="22.58" data-7="空頭" data-8="空頭" data-9="38.30" data-10="24.80" data-11="43.81" data-12="5.35" data-13="-4.30" data-14="-1.87" data-15="0.70" data-16="41.89" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>00631L</td>
+          <td>元大台灣50正2</td>
+          <td class="num">25.51</td>
+          <td class="up">1.72</td>
+          <td class="neutral">7.23</td>
+          <td class="num">33.41</td>
+          <td class="num">22.58</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">38.30</td>
+          <td class="num">24.80</td>
+          <td class="num">43.81</td>
+          <td class="num">5.35</td>
+          <td class="num">-4.30</td>
+          <td class="down">-1.87</td>
+          <td class="neutral">0.70</td>
+          <td class="neutral">41.89</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="6147" data-1="頎邦" data-2="139.00" data-3="5.00" data-4="3.73" data-5="175.80" data-6="128.70" data-7="空頭" data-8="中性" data-9="48.10" data-10="33.40" data-11="46.35" data-12="4.12" data-13="0.51" data-14="-8.21" data-15="1.00" data-16="232.00" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>6147</td>
+          <td>頎邦</td>
+          <td class="num">139.00</td>
+          <td class="up">5.00</td>
+          <td class="neutral">3.73</td>
+          <td class="num">175.80</td>
+          <td class="num">128.70</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-neutral">中性</span></td>
+          <td class="num">48.10</td>
+          <td class="num">33.40</td>
+          <td class="num">46.35</td>
+          <td class="num">4.12</td>
+          <td class="num">0.51</td>
+          <td class="down">-8.21</td>
+          <td class="neutral">1.00</td>
+          <td class="neutral">232.00</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="2009" data-1="第一銅" data-2="28.90" data-3="0.25" data-4="0.87" data-5="36.60" data-6="28.04" data-7="空頭" data-8="空頭" data-9="30.90" data-10="22.00" data-11="41.09" data-12="2.18" data-13="-1.72" data-14="-1.35" data-15="0.65" data-16="43.20" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>2009</td>
+          <td>第一銅</td>
+          <td class="num">28.90</td>
+          <td class="up">0.25</td>
+          <td class="neutral">0.87</td>
+          <td class="num">36.60</td>
+          <td class="num">28.04</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">30.90</td>
+          <td class="num">22.00</td>
+          <td class="num">41.09</td>
+          <td class="num">2.18</td>
+          <td class="num">-1.72</td>
+          <td class="down">-1.35</td>
+          <td class="neutral">0.65</td>
+          <td class="neutral">43.20</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="2409" data-1="友達" data-2="22.80" data-3="0.60" data-4="2.70" data-5="28.65" data-6="21.95" data-7="空頭" data-8="空頭" data-9="30.00" data-10="22.70" data-11="39.50" data-12="1.14" data-13="-8.72" data-14="-1.72" data-15="0.64" data-16="40.45" data-17="🔴離場" data-18="2.0" data-19="技術面極弱,避免持有">
+          <td>2409</td>
+          <td>友達</td>
+          <td class="num">22.80</td>
+          <td class="up">0.60</td>
+          <td class="neutral">2.70</td>
+          <td class="num">28.65</td>
+          <td class="num">21.95</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">30.00</td>
+          <td class="num">22.70</td>
+          <td class="num">39.50</td>
+          <td class="num">1.14</td>
+          <td class="num">-8.72</td>
+          <td class="down">-1.72</td>
+          <td class="neutral">0.64</td>
+          <td class="neutral">40.45</td>
+          <td class="result-up">🔴離場</td>
+          <td><span class="score-bad">2.0</span></td>
+          <td class="conclusion" title="技術面極弱,避免持有">技術面極弱,避免持有</td>
+        </tr>
+        <tr data-0="6442" data-1="光聖" data-2="1010.00" data-3="68.00" data-4="7.22" data-5="1364.43" data-6="892.00" data-7="空頭" data-8="空頭" data-9="36.10" data-10="25.60" data-11="44.73" data-12="5.61" data-13="-4.12" data-14="-65.54" data-15="1.02" data-16="1815.00" data-17="🟡觀望" data-18="3.5" data-19="中性格局,區間操作">
+          <td>6442</td>
+          <td>光聖</td>
+          <td class="num">1010.00</td>
+          <td class="up">68.00</td>
+          <td class="neutral">7.22</td>
+          <td class="num">1364.43</td>
+          <td class="num">892.00</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">36.10</td>
+          <td class="num">25.60</td>
+          <td class="num">44.73</td>
+          <td class="num">5.61</td>
+          <td class="num">-4.12</td>
+          <td class="down">-65.54</td>
+          <td class="neutral">1.02</td>
+          <td class="neutral">1815.00</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-good">3.5</span></td>
+          <td class="conclusion" title="中性格局,區間操作">中性格局,區間操作</td>
+        </tr>
+        <tr data-0="7749" data-1="意騰-KY" data-2="260.00" data-3="23.50" data-4="9.94" data-5="330.18" data-6="234.30" data-7="空頭" data-8="中性" data-9="50.90" data-10="41.80" data-11="43.98" data-12="0.94" data-13="-1.26" data-14="-11.04" data-15="1.53" data-16="439.00" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>7749</td>
+          <td>意騰-KY</td>
+          <td class="num">260.00</td>
+          <td class="up">23.50</td>
+          <td class="neutral">9.94</td>
+          <td class="num">330.18</td>
+          <td class="num">234.30</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-neutral">中性</span></td>
+          <td class="num">50.90</td>
+          <td class="num">41.80</td>
+          <td class="num">43.98</td>
+          <td class="num">0.94</td>
+          <td class="num">-1.26</td>
+          <td class="down">-11.04</td>
+          <td class="neutral">1.53</td>
+          <td class="neutral">439.00</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="2455" data-1="全新光電" data-2="301.00" data-3="12.50" data-4="4.33" data-5="404.84" data-6="293.80" data-7="空頭" data-8="空頭" data-9="18.40" data-10="24.30" data-11="41.28" data-12="-1.80" data-13="-7.13" data-14="-20.44" data-15="0.59" data-16="606.00" data-17="🟡觀望" data-18="3.0" data-19="技術面偏弱,觀望為宜">
+          <td>2455</td>
+          <td>全新光電</td>
+          <td class="num">301.00</td>
+          <td class="up">12.50</td>
+          <td class="neutral">4.33</td>
+          <td class="num">404.84</td>
+          <td class="num">293.80</td>
+          <td class="num">空頭</td>
+          <td><span class="trend-pill trend-bear">空頭</span></td>
+          <td class="num">18.40</td>
+          <td class="num">24.30</td>
+          <td class="num">41.28</td>
+          <td class="num">-1.80</td>
+          <td class="num">-7.13</td>
+          <td class="down">-20.44</td>
+          <td class="neutral">0.59</td>
+          <td class="neutral">606.00</td>
+          <td class="result-up">🟡觀望</td>
+          <td><span class="score-avg">3.0</span></td>
+          <td class="conclusion" title="技術面偏弱,觀望為宜">技術面偏弱,觀望為宜</td>
+        </tr>
+        <tr data-0="3105" data-1="穩懋" data-2="579.00" data-3="-7.00" data-4="-1.19" data-5="457.83" data-6="542.00" data-7="多頭" data-8="多頭" data-9="67.00" data-10="51.30" data-11="58.03" data-12="8.12" data-13="12.85" data-14="17.55" data-15="0.77" data-16="615.00" data-17="🟢佳" data-18="4.5" data-19="技術面佳,趨勢向上,底部進場">
+          <td>3105</td>
+          <td>穩懋</td>
+          <td class="num">579.00</td>
+          <td class="dn">-7.00</td>
+          <td class="neutral">-1.19</td>
+          <td class="num">457.83</td>
+          <td class="num">542.00</td>
+          <td class="num">多頭</td>
+          <td><span class="trend-pill trend-bull">多頭</span></td>
+          <td class="num">67.00</td>
+          <td class="num">51.30</td>
+          <td class="num">58.03</td>
+          <td class="num">8.12</td>
+          <td class="num">12.85</td>
+          <td class="up">17.55</td>
+          <td class="neutral">0.77</td>
+          <td class="neutral">615.00</td>
+          <td class="result-up">🟢佳</td>
+          <td><span class="score-best">4.5</span></td>
+          <td class="conclusion" title="技術面佳,趨勢向上,底部進場">技術面佳,趨勢向上,底部進場</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  📝 資料來源：<span>Yahoo Finance + FinMind API</span> ｜ 分析：<span>Nova AI</span> ｜ 更新：<span>2026/12/22 05:30</span>
+</div>
+
+<script>
+var sortState = { col: null, dir: 0 };
+var originalOrder = [];
+
+window.addEventListener('DOMContentLoaded', function() {
+  var tbody = document.getElementById('tableBody');
+  if (!tbody) return;
+  var rows = tbody.rows;
+  for (var i = 0; i < rows.length; i++) {
+    originalOrder.push(rows[i]);
+  }
+  var ths = document.querySelectorAll('th.sortable');
+  for (var j = 0; j < ths.length; j++) {
+    (function(th) {
+      th.addEventListener('click', function() {
+        var col = parseInt(th.getAttribute('data-col'));
+        var type = th.getAttribute('data-type');
+        if (sortState.col === col) {
+          if (sortState.dir === 1) sortState.dir = -1;
+          else if (sortState.dir === -1) sortState.dir = 0;
+          else sortState.dir = 1;
+        } else {
+          sortState.col = col;
+          sortState.dir = 1;
+        }
+        doSort(col, type, sortState.dir, th);
+      });
+    })(ths[j]);
+  }
+});
+
+function doSort(col, type, dir, activeTh) {
+  var tbody = document.getElementById('tableBody');
+
+  // 重設所有 header icon
+  var allTh = document.querySelectorAll('th.sortable');
+  for (var i = 0; i < allTh.length; i++) {
+    allTh[i].classList.remove('sort-asc', 'sort-desc');
+    var icon = allTh[i].querySelector('.sort-icon');
+    if (icon) icon.textContent = '⇅';
+  }
+  var highlighted = document.querySelectorAll('td.sort-col');
+  for (var i = 0; i < highlighted.length; i++) {
+    highlighted[i].classList.remove('sort-col');
+  }
+
+  var resetBtn = document.getElementById('resetBtn');
+
+  // dir=0 → 恢復原始順序
+  if (dir === 0) {
+    for (var i = 0; i < originalOrder.length; i++) {
+      tbody.appendChild(originalOrder[i]);
+    }
+    if (resetBtn) resetBtn.classList.remove('visible');
+    sortState = { col: null, dir: 0 };
+    return;
+  }
+
+  // 更新 header 箭頭
+  activeTh.classList.add(dir === 1 ? 'sort-asc' : 'sort-desc');
+  var icon = activeTh.querySelector('.sort-icon');
+  if (icon) icon.textContent = (dir === 1 ? '↑' : '↓');
+  if (resetBtn) resetBtn.classList.add('visible');
+
+  // ══ 核心修正：用「陣列」建立分組，不再用物件 key ══
+  var segments = [];
+  var currentSeg = null;
+
+  for (var i = 0; i < originalOrder.length; i++) {
+    var row = originalOrder[i];
+    var isHeader = row.classList.contains('grp-hold') || row.classList.contains('grp-watch') || row.classList.contains('grp-select') || row.classList.contains('grp');
+    if (isHeader) {
+      currentSeg = { header: row, dataRows: [] };
+      segments.push(currentSeg);
+    } else if (currentSeg) {
+      currentSeg.dataRows.push(row);
+    }
+  }
+
+  // 對每個分組內的資料列獨立排序
+  for (var s = 0; s < segments.length; s++) {
+    segments[s].dataRows.sort(function(a, b) {
+      var aVal = a.getAttribute('data-' + col);
+      var bVal = b.getAttribute('data-' + col);
+
+      if (aVal === null && bVal === null) return 0;
+      if (aVal === null) return 1;
+      if (bVal === null) return -1;
+      if ((aVal === '' || aVal === '—') && (bVal === '' || bVal === '—')) return 0;
+      if (aVal === '' || aVal === '—') return 1;
+      if (bVal === '' || bVal === '—') return -1;
+
+      var cmp = 0;
+      if (type === 'num') {
+        var aNum = parseFloat(aVal);
+        var bNum = parseFloat(bVal);
+        if (isNaN(aNum) && isNaN(bNum)) cmp = 0;
+        else if (isNaN(aNum)) cmp = 1;
+        else if (isNaN(bNum)) cmp = -1;
+        else cmp = aNum - bNum;
+      } else {
+        cmp = aVal.localeCompare(bVal, 'zh-TW');
+      }
+      return dir === 1 ? cmp : -cmp;
+    });
+  }
+
+  // 重新渲染：header → 排序後的資料列
+  for (var s = 0; s < segments.length; s++) {
+    tbody.appendChild(segments[s].header);
+    for (var r = 0; r < segments[s].dataRows.length; r++) {
+      tbody.appendChild(segments[s].dataRows[r]);
+    }
+  }
+
+  // 高亮排序欄位
+  var colIdx = col + 1;
+  var cells = tbody.querySelectorAll('tr:not(.grp-hold):not(.grp-watch):not(.grp-select):not(.err-row) td:nth-child(' + colIdx + ')');
+  for (var i = 0; i < cells.length; i++) {
+    cells[i].classList.add('sort-col');
+  }
+}
+
+function resetSort() {
+  sortState = { col: null, dir: 0 };
+  var tbody = document.getElementById('tableBody');
+  for (var i = 0; i < originalOrder.length; i++) {
+    tbody.appendChild(originalOrder[i]);
+  }
+  var allTh = document.querySelectorAll('th.sortable');
+  for (var i = 0; i < allTh.length; i++) {
+    allTh[i].classList.remove('sort-asc', 'sort-desc');
+    var icon = allTh[i].querySelector('.sort-icon');
+    if (icon) icon.textContent = '⇅';
+  }
+  var highlighted = document.querySelectorAll('td.sort-col');
+  for (var i = 0; i < highlighted.length; i++) {
+    highlighted[i].classList.remove('sort-col');
+  }
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn) resetBtn.classList.remove('visible');
+}
+</script>
+
+
+</body>
+</html>
