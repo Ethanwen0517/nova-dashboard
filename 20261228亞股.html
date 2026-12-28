@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#1a73e8">
+  <title>2026/12/28 亞股晨報</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:   #1a73e8;
+      --bg:     #f0f4f8;
+      --card:   #ffffff;
+      --text:   #2d3748;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(0,0,0,.08);
+      --up:     #16a34a;
+      --dn:     #dc2626;
+      --flat:   #6b7280;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "Noto Sans TC", "PingFang TC", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 16px;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+    body > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+    h1, h2 {
+      font-size: clamp(1.1rem, 4vw, 1.6rem);
+      color: var(--blue);
+      border-bottom: 2px solid var(--blue);
+      padding-bottom: 6px;
+      margin: 24px 0 12px;
+    }
+    h3 { font-size: clamp(.95rem, 3.5vw, 1.15rem); color: #444; margin: 20px 0 8px; }
+    p  { margin: 6px 0; }
+    /* 分析區塊內一般段落：縮排 2 個中文字 */
+    p.analysis-line {
+      margin: 4px 0;
+      padding-left: 2em;
+      text-indent: 0;
+    }
+    /* 分析區塊內的粗體標題段落（如【綜合研判】）：跟一般內文格式相同,不額外加粗/放大間距(2026-07-31 Ethan 優化) */
+    p.analysis-line:has(> strong:first-child) {
+      padding-left: 0;
+      font-weight: normal;
+      margin-top: 4px;
+    }
+    /* 分析 div：覆蓋 body > * 的 auto margin，框架從最左邊開始 */
+    .analysis-section {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      box-sizing: border-box !important;
+      padding: 0 !important;
+    }
+    /* 分析區塊內的 h 標題：限制最大寬度，靠左 */
+    .analysis-section h1,
+    .analysis-section h2,
+    .analysis-section h3,
+    .analysis-section h4 {
+      max-width: 900px;
+    }
+    /* 分析區塊內的段落：限制最大寬度 */
+    .analysis-section p {
+      max-width: 900px;
+    }
+    .analysis-section ul {
+      list-style: none !important;
+      padding-left: 2em !important;
+      margin: 0 0 16px 0 !important;
+      max-width: 900px !important;
+      box-sizing: border-box !important;
+      text-align: left !important;
+    }
+    .analysis-section li {
+      display: flex !important;
+      align-items: flex-start !important;
+      gap: 8px !important;
+      margin: 6px 0 !important;
+      padding: 0 !important;
+      text-indent: 0 !important;
+      line-height: 1.6 !important;
+      text-align: left !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .analysis-section li::before {
+      content: "•" !important;
+      color: #1a73e8 !important;
+      flex-shrink: 0 !important;
+    }
+    ul { padding-left: 20px; }
+    li { margin: 4px 0; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+    code { background: #f0f0f0; padding: 2px 5px; border-radius: 4px; font-size: .88em; }
+    blockquote {
+      /* 2026-07-31 Ethan 優化: 備註型 blockquote (資料日期/來源/時間/API 狀態) 改為一般內文,不佔版面 */
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      margin: 2px 0;
+      font-size: 13px;
+      color: #555;
+      font-style: normal;
+    }
+    .table-wrap {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin: 12px 0 20px;
+      background: var(--card);
+    }
+    table {
+      border-collapse: collapse;
+      table-layout: auto;
+      width: 1px;
+      min-width: 100%;
+      font-size: 14px;
+    }
+    thead tr { background: var(--blue); }
+    th {
+      color: #fff;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+      white-space: nowrap;
+      vertical-align: middle;
+      font-size: 14px;
+    }
+    td {
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    td .chg-pt, td .chg-pct {
+      display: block;
+      line-height: 1.4;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    td .chg-pt  { font-size: 13px; }
+    .up   { color: var(--up);   }
+    .dn   { color: var(--dn);   }
+    .flat { color: var(--flat); }
+    .chg-positive { color: #16a34a; font-weight: 600; }
+    .chg-negative { color: #dc2626; font-weight: 600; }
+    th.pad, td.pad {
+      width: 10px !important;
+      min-width: 10px !important;
+      max-width: 10px !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #f7faff; }
+    tbody tr:hover td { background: #eef3ff; }
+    tbody tr:hover td.pad { background: transparent !important; }
+    @media (max-width: 480px) {
+      body   { padding: 10px; }
+      h2     { font-size: 1rem; }
+      h3     { font-size: .92rem; }
+      th, td { padding: 6px 10px; font-size: .75rem; }
+      td .chg-pt  { font-size: .75rem; }
+      td .chg-pct { font-size: .72rem; }
+      th.pad, td.pad { padding: 0 !important; }
+    }
+    .nova-timestamp {
+      position: fixed;
+      top: 12px; right: 16px;
+      background: #1a73e8; color: white;
+      padding: 6px 14px; border-radius: 20px;
+      font-size: 12px; font-weight: 600;
+      z-index: 9999;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+<div class="nova-timestamp">📅 2026-12-28 08:30</div>
+<h2>📊 2026/12/28 亞股晨報</h2>
+<p></p>
+<h3>🌏 亞洲主要股市</h3>
+<p></p>
+<div class="table-wrap"><table><thead><tr>
+<th>市場</th>
+<th>指數</th>
+<th>最高</th>
+<th>最低</th>
+<th>漲跌</th>
+<th>漲跌幅</th>
+</tr>
+</tr></thead><tbody>
+<tr>
+<td>🇹🇼 台灣加權 (TAIEX)</td>
+<td>38,040.02</td>
+<td>38,215.63</td>
+<td>37,460.48</td>
+<td>+768.89</td>
+<td>🔴 +2.06%</td>
+</tr>
+<tr>
+<td>🇯🇵 日經225 (N225)</td>
+<td>60,245.04</td>
+<td>60,722.85</td>
+<td>60,153.62</td>
+<td>-370.35</td>
+<td>🟢 -0.61%</td>
+</tr>
+<tr>
+<td>🇰🇷 韓國KOSPI (KS11)</td>
+<td>5,246.43</td>
+<td>5,297.60</td>
+<td>5,230.48</td>
+<td>+22.99</td>
+<td>🔴 +0.44%</td>
+</tr>
+<tr>
+<td>🇭🇰 香港恒生 (HSI)</td>
+<td>22,697.41</td>
+<td>22,697.41</td>
+<td>22,512.29</td>
+<td>+103.92</td>
+<td>🔴 +0.46%</td>
+</tr>
+<tr>
+<td>🇨🇳 上海綜合 (SSEC)</td>
+<td>3,557.74</td>
+<td>3,600.39</td>
+<td>3,555.59</td>
+<td>-25.98</td>
+<td>🟢 -0.72%</td>
+</tr>
+<tr>
+<td>🇨🇳 深圳綜合 (SZSEC)</td>
+<td>10,310.05</td>
+<td>10,519.89</td>
+<td>10,310.05</td>
+<td>-168.01</td>
+<td>🟢 -1.60%</td>
+</tr>
+<tr>
+<td>🇸🇬 新加坡STI (STI)</td>
+<td>4,825.70</td>
+<td>4,838.23</td>
+<td>4,807.57</td>
+<td>+19.58</td>
+<td>🔴 +0.41%</td>
+</tr>
+</tbody></table></div>
+<p></p>
+<h3>💱 匯率（台灣銀行即期）</h3>
+<p></p>
+<div class="table-wrap"><table><thead><tr>
+<th>幣別</th>
+<th>即期買入</th>
+<th>即期賣出</th>
+</tr>
+</tr></thead><tbody>
+<tr>
+<td>USD</td>
+<td>32.97</td>
+<td>33.01</td>
+</tr>
+<tr>
+<td>JPY</td>
+<td>0.2014</td>
+<td>0.2016</td>
+</tr>
+<tr>
+<td>HKD</td>
+<td>4.21</td>
+<td>4.22</td>
+</tr>
+<tr>
+<td>CNY</td>
+<td>4.94</td>
+<td>4.94</td>
+</tr>
+<tr>
+<td>AUD</td>
+<td>21.45</td>
+<td>21.47</td>
+</tr>
+</tbody></table></div>
+<p></p>
+<h3>📋 數據驗證</h3>
+<p></p>
+<p>- <strong>缺失欄位：</strong> 無</p>
+<p>- <strong>數據來源：</strong> 東方財富 push2his 日K（主）、Yahoo Finance API（備援）、台灣銀行 CSV API</p>
+<p>- <strong>生成時間：</strong> 2026-12-28 08:00:23 (Asia/Taipei)</p>
+<p>- <strong>資料日期：</strong> 2026-12-24</p>
+<ul>
+<li><strong>🆕 2026-07-21 freshness 校驗：</strong> 所有 7 個市場 data_date 已過校驗（max_data_age_days=2）</li>
+</ul>
+<p></p>
+<div class="analysis-section">
+<h3>📈 整體盤勢分析</h3>
+<p></p>
+<p class="analysis-line"><strong>🟢 利多因素:</strong></p>
+<p class="analysis-line">1. 台股大漲 +2.06%、收復 38,000：加權指數收 38,040.02（+768.89，+2.06%），前收 37,271.13，一舉收復 38,000 關卡；高低 38,215.63／37,460.48，振幅 755.15 點（占前收 2.03%）為七市最大，且收在當日區間 76.7% 位置，屬全日主動攻擊而非尾盤拉抬。</p>
+<p class="analysis-line">2. 港股收在當日最高、恒指續強：恒指收 22,697.41（+103.92，+0.46%），收盤價即當日最高（區間位置 100%），高低 22,697.41／22,512.29，振幅 185.12 點（占前收 0.82%），是七市之中收盤結構最紮實的市場。</p>
+<p class="analysis-line">3. 新加坡 STI 收紅、振幅最窄：STI 收 4,825.70（+19.58，+0.41%），高低 4,838.23／4,807.57，振幅僅 30.66 點（0.64%）為七市最窄，收在區間 59.1% 位置；KOSPI +0.44% 收 5,246.43，盤中高點 5,297.60 雖未守住，但收盤仍站上前收 5,223.44 之上。七市計 4 漲 3 跌（台、港、韓、新收紅）。</p>
+<p class="analysis-line">4. 亞洲匯率無系統性貶值：美元/新台幣 32.97/33.01、美元/人民幣 4.94（零價差）、美元/港幣 4.21/4.22（換算約 7.83，仍在 7.75–7.85 聯繫匯率帶內）、美元/澳幣 21.45/21.47（換算約 1.54），台幣中間價與前期幾乎持平，股匯未出現同向惡化。</p>
+<p class="analysis-line"></p>
+<p class="analysis-line"><strong>🔴 利空因素:</strong></p>
+<p class="analysis-line">1. 深證 -1.60% 收在當日最低：深證收 10,310.05（-168.01，-1.60%），高低 10,519.89／10,310.05，收盤價即當日最低（區間位置 0%），振幅 209.84 點（占前收 2.00%），跌幅與收盤位置都是七市最弱，陸股賣壓明顯未退。</p>
+<p class="analysis-line">2. 上證沖高回落、收近全日最低：上證盤中最高 3,600.39（高於前收 3,583.72）後翻黑，收 3,557.74（-25.98，-0.72%），高低 3,600.39／3,555.59，收在區間僅 4.8% 位置，全日振幅 1.25%，多頭完全失去主導。</p>
+<p class="analysis-line">3. 日經 -0.61% 逆勢收黑、逼近 60,000：日經收 60,245.04（-370.35，-0.61%），高低 60,722.85／60,153.62，收在區間僅 16.1% 位置，距 60,000 整數關卡僅剩 245.04 點（0.41%），方向與台港完全分歧。</p>
+<p class="analysis-line">4. 區域分化、漲跌極差擴大：七市漲跌幅極差達 3.66 個百分點（台 +2.06% 對深 -1.60%），資金集中台港、陸股與日股失血，屬區域內換位而非全面加碼；台股雖強，38,040.02 距 38,500 仍差 459.98 點（1.21%），反彈尚未站穩下一道關卡。</p>
+<p class="analysis-line">5. 日圓同步走貶：美元/日圓換算約 163.72，日圓偏弱與日經 -0.61% 互相印證，資金偏向美元端的訊號仍在；美元/澳幣換算約 1.54 亦偏弱。</p>
+<p class="analysis-line"></p>
+<p class="analysis-line"><strong>📊 綜合研判:</strong></p>
+<p class="analysis-line">資料日 2026-12-24 呈現「4 漲 3 跌」但高度分化的盤面：台股 +2.06%（+768.89 點）收 38,040.02，收復 38,000 且收在當日區間 76.7%、振幅 2.03% 為七市最大，是唯一具明確方向性攻擊的市場；恒指 +0.46% 收在當日最高，同樣是收盤結構最紮實的訊號。反觀深證 -1.60% 收在當日最低、上證 -0.72% 收在區間 4.8%、日經 -0.61% 收在區間 16.1%，漲跌兩端的收盤位置都偏弱。</p>
+<p class="analysis-line">配合漲跌幅極差 3.66 個百分點（台 +2.06% 對深 -1.60%），以及美元/新台幣 32.97/33.01 中間價與前期幾乎持平來看，這是資金在亞洲內部換位（台港吸金、陸日失血），不是區域風險偏好全面回升。定性為「指數層級由台股主導的區域性反彈成立、但廣度不足」——38,000 收復是實質進步，然而深證收在最低、上證收近最低顯示亞洲整體賣壓仍在，且本檔數據停在 12/24，宜先視為跌深反彈續航而非趨勢反轉。</p>
+<p class="analysis-line"></p>
+<p class="analysis-line"><strong>⚠️ 觀察重點:</strong></p>
+<p class="analysis-line">1. 資料時效與日經數據鏈待驗證：本檔資料日期為 2026-12-24（週四），生成於 12/28（一）盤前，週五收盤未見納入，判讀前須先確認是否漏抓；且本檔日經前收 60,615.39 與前一版報告（20261225亞股.md）的日經收盤 60,196.63 無法接續，其餘六市前收則可對上，須確認日經是否取自不同來源或不同調整口徑。</p>
+<p class="analysis-line">2. 台股 38,500 與新台幣防線：加權指數 38,040.02 距 38,500 尚差 459.98 點（1.21%），須搭配美股電子權值走勢確認 38,000 能否守穩；美元/新台幣 32.97/33.01，若續強跌破 32.97 代表外資回補延續，若回吐失守 33.00，本波漲勢就只是區域內換位。</p>
+<p class="analysis-line">3. 陸股與日股是否止穩：深證 10,310.05 收在當日最低、上證 3,557.74 收在區間 4.8%，若今日陸股續跌，亞洲內部輪動會讓台港補漲難以延續；日經 60,245.04 距 60,000 僅 245.04 點（0.41%），60,000 若失守將放大日股與日圓（美元/日圓約 163.72）的連鎖壓力。</p>
+<p></p>
+</div>
+</body>
+</html>
