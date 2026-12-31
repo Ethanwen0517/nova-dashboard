@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="theme-color" content="#1a73e8">
+  <title>2026/12/31 美股盤後晨報</title>
+   <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue:   #1a73e8;
+    --bg:     #f0f4f8;
+    --card:   #ffffff;
+    --text:   #2d3748;
+    --border: #e2e8f0;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(0,0,0,.08);
+    --up:     #dc2626;  /* 2026-07-07 Ethan 修法 (rollback 7/3):台灣標準 紅漲綠跌 (.up=紅 / .dn=綠);Ethan 2026-07-07 確認台灣閱讀習慣優先於美股國際標準 */
+    --dn:     #16a34a;
+    --flat:   #6b7280;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 "Noto Sans TC", "PingFang TC", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 16px;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+  h1, h2 {
+    font-size: clamp(1.1rem, 4vw, 1.6rem);
+    color: var(--blue);
+    border-bottom: 2px solid var(--blue);
+    padding-bottom: 6px;
+    margin: 24px 0 12px;
+  }
+  h3 { font-size: clamp(.95rem, 3.5vw, 1.15rem); color: #444; margin: 20px 0 8px; text-align: left; }
+  p { margin: 6px 0; text-align: left; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  code { background: #f0f0f0; padding: 2px 5px; border-radius: 4px; font-size: .88em; }
+  blockquote {
+    /* 2026-07-31 Ethan 優化: 備註型 blockquote (資料日期/來源/時間/API 狀態) 改為一般內文,不佔版面 (與亞股 CSS 統一) */
+    border: none;
+    background: transparent;
+    padding: 2px 0;
+    margin: 2px 0;
+    font-size: 13px;
+    color: #555;
+    font-style: normal;
+  }
+  .table-wrap {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin: 12px 0 20px;
+    background: var(--card);
+  }
+  table {
+    border-collapse: collapse;
+    table-layout: auto;
+    width: 1px;
+    min-width: 100%;
+    font-size: 14px;
+  }
+  thead tr { background: var(--blue); }
+  th {
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+    vertical-align: middle;
+    font-size: 14px;
+  }
+  td {
+    padding: 6px 14px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  td .chg-pt, td .chg-pct {
+    display: block;
+    line-height: 1.4;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  td .chg-pt { font-size: 13px; }
+  .up { color: var(--up); }
+  .dn { color: var(--dn); }
+  .flat { color: var(--flat); }
+  .chg-positive { color: #dc2626; font-weight: 600; }  /* 2026-07-07 台灣標準 紅漲 */
+  .chg-negative { color: #16a34a; font-weight: 600; }  /* 2026-07-07 台灣標準 綠跌 */
+
+  /* 🎯 全域清單:flexbox 懸掛縮排,手機 PC 一致靠左 */
+  ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 0 16px 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+  li {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    margin: 6px 0 !important;
+    padding: 0 !important;
+    text-indent: 0 !important;
+    line-height: 1.6 !important;
+    text-align: left !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  li::before {
+    content: "•" !important;
+    color: #1a73e8 !important;
+    font-weight: bold !important;
+    flex-shrink: 0 !important;
+    margin-top: 2px !important;
+    min-width: 1em !important;
+  }
+
+  /* 盤勢分析區塊
+     body > * 會把所有直接子元素 margin:auto 置中
+     這裡強制覆蓋:框架從最左邊開始,寬度填滿 */
+  .analysis-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+  /* 內文條列縮排 2 個中文字元,寬度跟其他區塊一致 */
+  .analysis-section ul {
+    max-width: 900px;
+    margin-left: 0 !important;
+    padding-left: 2em !important;
+    box-sizing: border-box !important;
+  }
+  /* 小標題【綜合研判】等:靠左,不跟著縮排 */
+  .analysis-section > p {
+    max-width: 900px;
+    margin: 16px 0 6px 0 !important;
+    padding-left: 0 !important;
+    line-height: 1.8 !important;
+    font-weight: bold !important;
+    text-align: left !important;
+  }
+  .analysis-section li {
+    text-align: left !important;
+  }
+  .analysis-section strong { color: #1a73e8; margin-right: 4px; }
+
+  th.pad, td.pad {
+    width: 10px !important;
+    min-width: 10px !important;
+    max-width: 10px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:nth-child(even) { background: #f7faff; }
+  tbody tr:hover td { background: #eef3ff; }
+  tbody tr:hover td.pad { background: transparent !important; }
+  @media (max-width: 480px) {
+    body   { padding: 10px; }
+    h2     { font-size: 1rem; }
+    h3     { font-size: .92rem; }
+    th, td { padding: 6px 10px; font-size: .75rem; }
+    td .chg-pt  { font-size: .75rem; }
+    td .chg-pct { font-size: .72rem; }
+    th.pad, td.pad { padding: 0 !important; }
+  }
+  .nova-timestamp {
+    position: fixed;
+    top: 12px; right: 16px;
+    background: #1a73e8; color: white;
+    padding: 6px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+    z-index: 9999;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
+ </style>
+</head>
+<body>
+<div class="nova-timestamp">📅 2027-01-01 06:30</div>
+<h2>📈 2026/12/31 美股盤後晨報</h2>
+<p></p>
+<h3>1️⃣ 美股三大指數</h3>
+<p></p>
+<div class="table-wrap"><table><thead><tr>
+<th>指數</th>
+<th>收盤價</th>
+<th>最高</th>
+<th>最低</th>
+<th>漲跌</th>
+<th>漲跌幅</th>
+</tr>
+</tr></thead><tbody>
+<tr>
+<td>S&P 500 (SPX)</td>
+<td>7,265.61</td>
+<td>7322.60</td>
+<td>7217.92</td>
+<td>-65.83</td>
+<td>🟢 -0.90%</td>
+</tr>
+<tr>
+<td>納斯達克 (IXIC)</td>
+<td>24,493.17</td>
+<td>24704.32</td>
+<td>24283.20</td>
+<td>-236.65</td>
+<td>🟢 -0.96%</td>
+</tr>
+<tr>
+<td>道瓊工業 (DJI)</td>
+<td>49,520.78</td>
+<td>49843.87</td>
+<td>49236.86</td>
+<td>-441.73</td>
+<td>🟢 -0.88%</td>
+</tr>
+</tbody></table></div>
+<p></p>
+<h3>2️⃣ 費城半導體指數 (SOX)</h3>
+<p></p>
+<div class="table-wrap"><table><thead><tr>
+<th>收盤價</th>
+<th>最高</th>
+<th>最低</th>
+<th>漲跌</th>
+<th>漲跌幅</th>
+</tr>
+</tr></thead><tbody>
+<tr>
+<td>9,339.92</td>
+<td>9479.74</td>
+<td>9257.60</td>
+<td>-151.43</td>
+<td>🟢 -1.60%</td>
+</tr>
+</tbody></table></div>
+<p></p>
+<h3>3️⃣ VIX 恐慌指數 & 美元指數 DXY</h3>
+<p></p>
+<div class="table-wrap"><table><thead><tr>
+<th>指標</th>
+<th>數值</th>
+<th>最高</th>
+<th>最低</th>
+<th>漲跌</th>
+<th>漲跌幅</th>
+</tr>
+</tr></thead><tbody>
+<tr>
+<td>VIX 恐慌指數</td>
+<td>17.69</td>
+<td>19.47</td>
+<td>17.36</td>
+<td>+0.87</td>
+<td>🔴 +5.17%</td>
+</tr>
+<tr>
+<td>DXY 美元指數</td>
+<td>107.46</td>
+<td>107.51</td>
+<td>106.71</td>
+<td>+0.46</td>
+<td>🔴 +0.43%</td>
+</tr>
+</tbody></table></div>
+<p></p>
+<h3>4️⃣ 原物料期貨</h3>
+<p></p>
+<div class="table-wrap"><table><thead><tr>
+<th>商品</th>
+<th>價格</th>
+<th>漲跌</th>
+<th>漲跌幅</th>
+</tr>
+</tr></thead><tbody>
+<tr>
+<td>原油 Brent (BZ=F)</td>
+<td>$90.16/桶</td>
+<td>+0.01</td>
+<td>🔴 +0.01%</td>
+</tr>
+<tr>
+<td>銅 (HG=F)</td>
+<td>$6.02/磅</td>
+<td>+0.63</td>
+<td>🔴 +11.61%</td>
+</tr>
+<tr>
+<td>黃金 (GC=F)</td>
+<td>$3,584.80/盎司</td>
+<td>-18.30</td>
+<td>🟢 -0.51%</td>
+</tr>
+<tr>
+<td>白銀 (SI=F)</td>
+<td>$42.48/盎司</td>
+<td>+0.92</td>
+<td>🔴 +2.22%</td>
+</tr>
+<tr>
+<td>黃豆 (ZS=F)</td>
+<td>$1,268.75/噸</td>
+<td>+12.00</td>
+<td>🔴 +0.95%</td>
+</tr>
+<tr>
+<td>玉米 (ZC=F)</td>
+<td>$441.75/噸</td>
+<td>+4.25</td>
+<td>🔴 +0.97%</td>
+</tr>
+<tr>
+<td>小麥 (ZW=F)</td>
+<td>$547.75/噸</td>
+<td>+9.75</td>
+<td>🔴 +1.81%</td>
+</tr>
+</tbody></table></div>
+<p></p>
+<h3>5️⃣ 💱 匯率（台灣銀行）</h3>
+<p></p>
+<div class="table-wrap"><table><thead><tr>
+<th>幣別</th>
+<th>即期買入</th>
+<th>即期賣出</th>
+</tr>
+</tr></thead><tbody>
+<tr>
+<td>USD</td>
+<td>33.0250</td>
+<td>33.1750</td>
+</tr>
+<tr>
+<td>JPY</td>
+<td>0.2007</td>
+<td>0.2057</td>
+</tr>
+<tr>
+<td>EUR</td>
+<td>34.5950</td>
+<td>35.1950</td>
+</tr>
+<tr>
+<td>CNY</td>
+<td>4.9350</td>
+<td>4.9950</td>
+</tr>
+<tr>
+<td>HKD</td>
+<td>4.1860</td>
+<td>4.2560</td>
+</tr>
+<tr>
+<td>AUD</td>
+<td>21.2650</td>
+<td>21.6100</td>
+</tr>
+</tbody></table></div>
+<p></p>
+<h3>6️⃣ 美債殖利率（月度對照）</h3>
+<p></p>
+<div class="table-wrap"><table><thead><tr>
+<th>債券類型</th>
+<th>上月殖利率</th>
+<th>最新殖利率</th>
+<th>月變動</th>
+<th>月變動率</th>
+<th>狀態</th>
+</tr>
+</tr></thead><tbody>
+<tr>
+<td>3 個月期 (US3M)</td>
+<td>4.21%</td>
+<td>4.31%</td>
+<td>+0.10%</td>
+<td>+2.38%</td>
+<td>🔺 高位盤整</td>
+</tr>
+<tr>
+<td>2 年期 (US2Y)</td>
+<td>4.83%</td>
+<td>4.82%</td>
+<td>-0.01%</td>
+<td>-0.25%</td>
+<td>➡️ 高位盤整</td>
+</tr>
+<tr>
+<td>10 年期 (US10Y)</td>
+<td>5.05%</td>
+<td>5.20%</td>
+<td>+0.15%</td>
+<td>+2.89%</td>
+<td>🔺 注意科技股估值壓力</td>
+</tr>
+<tr>
+<td>30 年期 (US30Y)</td>
+<td>5.41%</td>
+<td>5.58%</td>
+<td>+0.17%</td>
+<td>+3.07%</td>
+<td>🔺 高位盤整</td>
+</tr>
+</tbody></table></div>
+<p></p>
+<blockquote><strong>10Y-2Y 利差：+0.38%</strong> — 利差正常 (+0.38%)</blockquote>
+<p></p>
+<h3 class="analysis-section">7️⃣ 盤勢分析</h3>
+<div class="analysis-section">
+<p></p>
+<p><strong>🟢 利多因素：</strong></p>
+<p>1. 指數跌幅在尾盤明顯收斂、低檔有承接：S&P 500 自全日低點 7,217.92 收復至 7,265.61（回補近 48 點），Nasdaq 自 24,283.20 回補 210 點、道瓊自 49,236.86 回補 284 點，費半亦自 9,257.60 回補 82 點，並非無差別拋售</p>
+<p>2. 短端政策利率未被上修：2 年期 4.82%（月 -0.01%），10Y-2Y 利差 +0.38% 維持正常正斜率，壓力集中在長端期限溢價而非 Fed 政策</p>
+<p>3. 三大穀物齊揚：黃豆 $1,268.75（+0.95%）、玉米 $441.75（+0.97%）、小麥 $547.75（+1.81%），穀物端有實質支撐</p>
+<p>4. 貴金屬抗跌：白銀 +2.22% 至 $42.48、黃金 $3,584.80 僅小跌 -0.51%，在 DXY +0.43% 走強下仍守住水位，避險需求未消失</p>
+<p>5. VIX 收 17.69 仍低於 20 關卡（盤中最高 19.47），情緒轉弱但尚未進入恐慌區間</p>
+<p></p>
+<p><strong>🔴 利空因素：</strong></p>
+<p>1. 三大指數同步收黑、跌幅高度一致：S&P 500 7,265.61（-0.90%）、Nasdaq 24,493.17（-0.96%）、道瓊 49,520.78（-0.88%），屬全面性調節而非個股事件</p>
+<p>2. 費半 SOX 9,339.92（-1.60%）落後 S&P 500 達 0.70 個百分點，半導體續為本波主要賣壓來源</p>
+<p>3. 長端利率續揚：10 年期 5.20%（月 +15bp、+2.89%）、30 年期 5.58%（月 +17bp、+3.07%），高檔殖利率持續壓縮科技股估值</p>
+<p>4. 商品端全面走強、通膨溢價回歸：銅單日暴漲 11.61% 至 $6.02/磅（+0.63）、Brent 守住 $90.16、穀物與白銀同步上漲，再通膨交易對利率敏感的高估值科技股最不利</p>
+<p>5. 美元續強：DXY +0.43% 至 107.46（盤中最高 107.51），新台幣即期買入 33.0250、賣出 33.1750（12/30 報表為 32.9850／33.1350），外資換匯再平衡將放大亞洲股市調節壓力</p>
+<p></p>
+<p><strong>📊 綜合研判：</strong></p>
+<p>12/31 三大指數同步收低且跌幅高度一致（S&P 500 -0.90%、Nasdaq -0.96%、道瓊 -0.88%），費半 -1.60% 續為主要空方，VIX 同步跳升 5.17% 至 17.69、盤中一度觸及 19.47；但三大指數與費半收盤全部明顯自低點回補，顯示這是情緒降溫與估值修正，未演變成恐慌性殺盤。</p>
+<p></p>
+<p>本日真正的訊號不在跌幅而在結構：銅單日 +11.61% 飆上 $6.02/磅、Brent 守在 $90.16、穀物三項齊揚，加上 10 年期殖利率月增 15bp 站上 5.20%、30 年期 5.58%，同時 DXY 進到 107.46——這是典型的「商品通膨溢價回歸 + 長端期限溢價上升」組合，正是高估值科技股最不舒服的環境。2 年期反而月減 0.01% 至 4.82%、10Y-2Y 利差 +0.38%，代表市場並未押緊 Fed 政策，主流劇本仍是估值修正 + 年底資金調節。因此 7,265 點在 10Y 未回落的背景下難有立即反彈空間，S&P 500 的 7,217.92 低點與 10 年期 5.20% 將是下一階段多空雙方的核心攻防。</p>
+<p></p>
+<p><strong>⚠️ 觀察重點：</strong></p>
+<p>1. 銅 $6.02（+11.61%）的驅動來源必須分辨：若為供給端一次性衝擊，通膨預期與長端利率將續揚，對科技股殺傷最深；若為需求端拉動，AI／電氣化資本支出才重新回到定價主軸</p>
+<p>2. 10 年期 5.20%、30 年期 5.58% 與 VIX 的 20 關卡：長端若續揚且 VIX 再觸 19.47 以上，S&P 500 的 7,217.92 低點將被測試</p>
+<p>3. 費半 9,339.92 相對大盤的弱勢能否收斂，以及年末假期流動性：12/31 為 2026 年最後交易日，下一交易日為 1/4，薄量下的收盤價容易失真，復盤首日的量價結構更值得看</p>
+<p></p>
+</div>
+<h3>📋 數據驗證</h3>
+<p></p>
+<ul>
+<li><strong>缺失欄位：</strong> 無（全部欄位正常）</li>
+<li><strong>數據來源：</strong> Yahoo Finance API、台灣銀行 CSV API</li>
+<li><strong>生成時間：</strong> 2027-01-01 06:00:09 (Asia/Taipei)</li>
+</ul>
+<p></p>
+</body>
+</html>
